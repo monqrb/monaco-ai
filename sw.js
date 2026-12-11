@@ -1,5 +1,5 @@
 /* Monaco AI — cache limpo e versionado. */
-const CACHE_NAME = 'monaco-ai-shell-v7';
+const CACHE_NAME = 'monaco-ai-shell-v9';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest', './sw.js',
   './icons/monaco-mark.svg', './icons/icon-192.png', './icons/icon-512.svg',
