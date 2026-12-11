@@ -34,6 +34,7 @@ html,body{background:var(--paper)!important;color:var(--ink)}
 #page-chat .page-head{display:none!important}
 #page-chat .chat-layout{display:block!important;max-width:980px;margin:0 auto}
 #page-chat .chat-side{display:none!important}
+#page-chat .chat-shell>.panel-head{display:none!important}
 #page-chat .chat-shell{height:calc(100dvh - 220px)!important;min-height:440px!important;max-width:920px;margin:0 auto;display:flex!important;flex-direction:column!important;background:transparent;border:0;box-shadow:none}
 #page-chat .chat-messages{flex:1;background:transparent!important;max-width:850px;width:100%;margin:0 auto;padding:24px 20px;gap:22px;scroll-behavior:smooth}
 #page-chat .msg{max-width:88%;font-size:14px;line-height:1.75;border:0!important;box-shadow:none!important}
@@ -153,8 +154,8 @@ body.monaco-collapsed .main{margin-left:0!important}
  const title=document.createElement('div');title.className='monaco-toolbar-title';title.innerHTML='<strong>Conversa</strong><small>Seu espaço para pensar em voz alta.</small>';
  const actions=document.createElement('div');actions.className='monaco-toolbar-actions';
  const info=document.createElement('div');info.className='monaco-model-info';
- const status=$('#modelStatus'),progress=$('#modelProgress'),load=$('#loadModelBtn'),newChat=$('#newChatBtn');
- if(status)info.append(status);
+ const status=$('#modelStatus'),progress=$('#modelProgress'),mode=$('#chatModeTag'),load=$('#loadModelBtn'),newChat=$('#newChatBtn');
+ if(mode)actions.append(mode);if(status)info.append(status);
  if(progress&&progress.parentElement)info.append(progress.parentElement);
  if(load){load.textContent='✦ Ativar Monaco';load.classList.add('small');actions.append(load)}
  if(newChat){newChat.textContent='＋ Nova conversa';newChat.classList.add('small');newChat.classList.add('btn','soft');actions.append(newChat)}
