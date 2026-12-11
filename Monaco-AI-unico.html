@@ -997,4 +997,61 @@ function installHelpMarkup(){
   if(isIOS){
     mainSteps = '<ol><li>Abra o endereço da Monaco AI no <strong>Safari</strong>.</li><li>Toque em <strong>Compartilhar</strong> (ícone de quadrado com seta).</li><li>Escolha <strong>Adicionar à Tela de Início</strong>.</li><li>Ative <strong>Abrir como Aplicativo Web</strong>, se essa opção aparecer, e toque em <strong>Adicionar</strong>.</li></ol>';
   } else if(isAndroid){
-    mainSteps = '<ol><li>Abra o endereço da Monaco AI no <strong>Chrome</strong>.</li><li>Toque no menu de três pontinhos.</li><li>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li><li>Confirme a instalação.</li></ol>';
+    mainSteps = '<ol><li>Abra o endereço da Monaco AI no <strong>Chrome</strong>.</li><li>Toque no menu de três pontinhos.</li><li>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li><li>Confirme a instalação.</li></ol>';  } else {
+    mainSteps = '<ol><li>Abra a Monaco AI no Chrome ou Edge.</li><li>Use o ícone <strong>Instalar</strong> na barra de endereço, ou clique no botão Instalar desta página quando disponível.</li><li>Confirme para adicionar ao computador.</li></ol>';
+  }
+  return '<div class="eyebrow">MONACO AI • INSTALAÇÃO</div><h2>Tenha a Monaco AI na sua tela inicial</h2><p class="muted">Depois de publicada em HTTPS, a Monaco AI pode ser aberta como um aplicativo, sem a barra normal do navegador.</p>'+mainSteps+'<div class="notice">A instalação precisa de um endereço HTTPS. Abrir o arquivo .html diretamente não registra o aplicativo nem ativa o cache offline.</div><div class="modal-actions"><button class="btn gold" data-close>Entendi</button></div>';
+}
+async function installMonacoApp(){
+  if(isMonacoStandalone()){
+    if(typeof toast === 'function') toast('A Monaco AI já está instalada neste dispositivo.');
+    return;
+  }
+  if(monacoInstallPrompt){
+    try{
+      monacoInstallPrompt.prompt();
+      const choice = await monacoInstallPrompt.userChoice;
+      if(choice && choice.outcome === 'accepted' && typeof toast === 'function') toast('Instalação iniciada.');
+      monacoInstallPrompt = null;
+    }catch(err){ console.warn('Prompt de instalação indisponível:', err); }
+  } else {
+    openModal(installHelpMarkup());
+  }
+}
+installButtons.forEach(btn => btn.addEventListener('click', installMonacoApp));
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  monacoInstallPrompt = event;
+  const btn = document.getElementById('installAppBtn');
+  if(btn) btn.textContent = '＋ Instalar';
+  const tag = document.getElementById('pwaTag');
+  if(tag){tag.textContent='Pronto';tag.className='tag green';}
+});
+window.addEventListener('appinstalled', () => {
+  monacoInstallPrompt = null;
+  updatePwaStatus();
+  if(typeof toast === 'function') toast('Monaco AI instalada com sucesso!');
+});
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope:'./'})
+      .then(reg => {
+        updatePwaStatus();
+        if(reg.waiting && navigator.serviceWorker.controller && typeof toast === 'function') toast('Há uma atualização da Monaco AI disponível. Reabra o aplicativo para atualizar.');
+        reg.addEventListener('updatefound', () => {
+          const worker = reg.installing;
+          if(worker) worker.addEventListener('statechange', () => {
+            if(worker.state === 'installed' && navigator.serviceWorker.controller && typeof toast === 'function') toast('Atualização da Monaco AI pronta.');
+          });
+        });
+      })
+      .catch(err => { console.warn('Não foi possível registrar o cache offline:', err); updatePwaStatus(); });
+  });
+} else {
+  updatePwaStatus();
+}
+window.matchMedia('(display-mode: standalone)').addEventListener?.('change', updatePwaStatus);
+
+</script>
+</body>
+</html>
