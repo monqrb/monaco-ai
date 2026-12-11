@@ -1,24 +1,26 @@
 # Monaco AI
 
-Aplicativo web instalável (PWA), em português, com identidade visual azul-marinho e dourado.
+Aplicativo web instalável (PWA), em português, com identidade visual em vinho e bege. Reúne assistente generativo, estúdio vetorial, programação, análise de arquivos, rotina e microjogos.
 
 ## Publicação gratuita no GitHub Pages
 
-1. Abra **Settings → Pages** neste repositório.
-2. Em **Build and deployment**, escolha **Deploy from a branch**.
-3. Selecione a branch **main** e a pasta **/(root)**.
-4. Clique em **Save** e aguarde a publicação.
-5. O endereço esperado é: https://monqrb.github.io/monaco-ai/
+1. Abra **Settings → Pages**.
+2. Em **Build and deployment**, selecione **Deploy from a branch**.
+3. Escolha a branch **main** e a pasta **/(root)**.
+4. Salve e aguarde a publicação do GitHub Pages.
 
-## Instalação no celular
+Endereço esperado: `https://monqrb.github.io/monaco-ai/`.
 
-- **Android:** abra o endereço no Chrome e use “Instalar app” ou “Adicionar à tela inicial”.
-- **iPhone:** abra no Safari → Compartilhar → Adicionar à Tela de Início.
+## Monaco Core
 
-## Observações
+A interface não oferece seletor de modelos. A Monaco tenta iniciar automaticamente o Qwen 3.5 de 2B parâmetros e, caso o dispositivo não tenha memória suficiente, tenta uma variante de 0,8B. O modelo roda no navegador via WebLLM/WebGPU, sem chave de API. A primeira ativação baixa os arquivos do modelo e pode consumir alguns gigabytes de memória/armazenamento; a disponibilidade depende do navegador e do aparelho.
 
-- A interface e os cinco blocos do aplicativo são armazenados pelo service worker para abrir depois de pelo menos um primeiro acesso completo.
-- A primeira abertura exige internet para baixar o pacote e carregar bibliotecas externas.
-- A IA local via WebGPU exige navegador e aparelho compatíveis e faz download do modelo no primeiro uso. Não usa chave de API, mas consome armazenamento e memória do aparelho.
-- Recursos conectados à internet (pesquisa, bibliotecas externas e downloads de modelos) precisam de conexão.
-- A rotina e dados de uso são gravados localmente no navegador; não há sincronização entre aparelhos nesta versão.
+A personalidade, o formato de resposta e as instruções de qualidade da Monaco são definidos por um prompt de sistema próprio. Isso personaliza um modelo existente; não significa que uma nova IA de base foi treinada do zero.
+
+## Limitações importantes
+
+- A geração local de texto exige WebGPU e navegador compatível.
+- A versão atual do modelo local é voltada a texto; imagens anexadas são exibidas, mas não interpretadas pelo modelo, e áudio não é transcrito automaticamente.
+- O estúdio cria SVGs e não substitui um gerador de imagens fotorealistas.
+- Tarefas, anotações e projetos ficam no armazenamento local do navegador, sem sincronização automática entre aparelhos.
+- A interface pode ser instalada como PWA depois de publicada por HTTPS; a primeira ativação da IA precisa de internet.
