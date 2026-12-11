@@ -1,2 +1,2 @@
-# monaco-ai.
+# monaco-ai
 uma inteligência artificial 
