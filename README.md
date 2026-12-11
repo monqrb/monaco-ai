@@ -1,43 +1,45 @@
-# Monaco AI — núcleo autoral local
+# Monaco AI 1.2 — núcleo autoral local
 
-Aplicativo PWA em português com chat, histórico local, programação, composições SVG, arquivos, rotina e microjogos. A interface usa vinho, bege e um monograma M.
+Aplicativo PWA em português com chat, pesquisa na internet, estúdio vetorial, programação, arquivos, rotina e microjogos. A interface foi refinada para uma aparência mais sóbria, com paleta vinho e bege e monograma M.
 
-## O que é a Monaco Core
+## O que há nesta versão
 
-A Monaco Core foi escrita em JavaScript para este projeto. Ela não carrega WebLLM, Qwen, pesos de redes neurais ou outro modelo pré-treinado. Também não usa chave de API paga e não exige WebGPU.
+- **Pesquisa automática:** quando a pergunta pede informação externa, a Monaco consulta fontes públicas em paralelo e mostra os trechos, links, provedores e datas disponíveis. O recurso pode ser desligado nas Configurações.
+- **Fontes:** Wikimedia para referências enciclopédicas; GDELT para notícias recentes; Crossref para pesquisas acadêmicas; Stack Overflow para dúvidas de programação; Open Library para livros. O tipo de fonte depende do assunto. Google, Bing e DuckDuckGo são pesquisas complementares em páginas externas.
+- **Programação:** modelos de calculadora, lista de tarefas, formulário com validação no navegador, quiz, temporizador, notas locais, jogo de adivinhação, portfólio e página inicial; geração de arquivos HTML/CSS/JavaScript e estrutura Python; revisão estática de padrões conhecidos e sugestão de cenários de teste.
+- **Estúdio de imagens:** composições vetoriais SVG com temas, paletas, proporções e variações. Exportação SVG e PNG.
+- **Organização:** tarefas, notas, projetos, conversas, memória e preferências salvos localmente.
 
-O núcleo combina roteamento por intenção, regras de diálogo, parser matemático seguro, busca local por palavras-chave, memória explícita, geradores estruturados HTML/CSS/JavaScript/Python, análise estática simples de código e composições SVG por formas e padrões.
+## Como a pesquisa funciona
 
-## Aprendizagem: o que faz e o que não faz
+A Monaco usa interfaces públicas de pesquisa, sem chave de API no aplicativo. As fontes podem ficar indisponíveis, bloquear acessos ou retornar resultados incompletos. A resposta apresenta trechos recuperados e ordenados por correspondência de palavras; não verifica independentemente cada afirmação e não substitui a leitura da fonte original. Confira o contexto, o responsável pela publicação e a data original.
 
-A Monaco guarda informações que a pessoa fornece e pode recuperá-las em conversas futuras no mesmo navegador. Correções são armazenadas como exemplos e preferências. Os dados ficam no armazenamento local do aparelho e podem ser exportados ou apagados.
+**Privacidade:** quando a pesquisa automática está ativada, o texto de uma pergunta elegível pode ser enviado às fontes públicas consultadas. Para reduzir o risco de exposição, a busca automática é bloqueada para mensagens com anexos ou conteúdo de documentos, textos longos, e-mails, CPF/CNPJ, credenciais e sinais de informações pessoais de saúde. Na página de pesquisa, o envio é iniciado manualmente; não digite dados pessoais ou informações confidenciais. As chamadas dependem de conexão com a internet.
 
-Isso **não é treinamento de uma rede neural**. O programa não altera pesos, não aprende sozinho pela internet e não adquire conhecimento geral como um grande modelo de linguagem. Ele responde usando suas regras, ferramentas e o conteúdo salvo. Quando não encontra base suficiente, deve admitir a limitação.
+## O que a Monaco Core é — e o que não é
 
-## Capacidades e limites
+A Monaco Core foi escrita em JavaScript para este projeto. Não carrega WebLLM, Qwen, pesos de redes neurais ou outro modelo pré-treinado. O núcleo combina regras de diálogo, classificação de intenção, analisador matemático seguro, busca lexical, modelos de código, verificações estáticas e composição gráfica por SVG.
 
-- Texto: respostas guiadas por regras, rascunhos, revisão simples, resumos por relevância de frases e planos estruturados. Não tem compreensão aberta ou fluência geral de um LLM.
-- Programação: gera estruturas iniciais reutilizáveis, analisa padrões e permite editar/testar a prévia. Não substitui uma pessoa desenvolvedora nem garante que qualquer pedido arbitrário resulte em software completo.
-- Imagens: compõe SVGs vetoriais (cartões, flores, bolos, paisagens, corações e desenhos simples); não gera fotografias realistas.
-- Arquivos: a extração de PDF pode carregar uma biblioteca gratuita quando a função é usada. Imagens anexadas são exibidas, mas não interpretadas semanticamente pelo núcleo.
-- Pesquisa: usa fontes externas e mecanismos de busca; requer internet.
-- Armazenamento: conversas, fatos, documentos, projetos e rotina ficam neste navegador. Não há sincronização automática entre dispositivos.
+A memória guarda fatos, documentos e correções no navegador. Isso **não é treinamento de uma rede neural**: o programa não altera pesos, não aprende sozinho pela internet e não adquire compreensão geral comparável à de um grande modelo de linguagem.
 
-## Gratuito e privacidade
+### Limites importantes
 
-O núcleo funciona localmente, sem cadastro, API paga, assinatura ou download de pesos de modelos. Bibliotecas auxiliares de PDF e ZIP podem ser baixadas da internet quando usadas. Os dados salvos permanecem no navegador até serem exportados ou apagados.
+- **Texto e raciocínio:** respostas são guiadas por regras, ferramentas locais e trechos da pesquisa. A Monaco não tem compreensão aberta ou fluência geral de um LLM.
+- **Pesquisa:** resultados são extratos das fontes e organizados por correspondência de palavras. A Monaco não faz checagem factual independente nem síntese crítica neural.
+- **Imagens:** são ilustrações vetoriais procedurais, não fotografias realistas nem imagens geradas por modelo de difusão.
+- **Programação:** os projetos começam a partir de modelos reutilizáveis. A revisão é estática e o plano de testes apenas sugere casos; o app não executa compilador nem garante software arbitrário pronto para produção.
+- **Arquivos:** PDFs com texto selecionável podem ser extraídos com biblioteca auxiliar. Imagens anexadas são exibidas, mas não interpretadas semanticamente pelo núcleo.
+- **Armazenamento:** conversas, memória, projetos e rotina ficam no navegador deste dispositivo; não há sincronização automática.
 
-## Publicação gratuita no GitHub Pages
+## Instalação PWA gratuita
 
-1. Abra **Settings → Pages**.
-2. Em **Build and deployment**, selecione **Deploy from a branch**.
-3. Escolha `main` e a pasta `/(root)`.
-4. Salve e aguarde a publicação.
+1. Publique os arquivos em hospedagem HTTPS, por exemplo GitHub Pages.
+2. No navegador do celular, abra o endereço publicado.
+3. Use **Adicionar à tela inicial** ou **Instalar aplicativo**.
+4. Para atualizar uma instalação antiga, feche e reabra o app conectado à internet; o service worker usa cache versionado.
 
-Endereço esperado: https://monqrb.github.io/monaco-ai/.
+Para GitHub Pages: em **Settings → Pages**, selecione **Deploy from a branch**, a branch main e a pasta raiz. Endereço esperado: https://monqrb.github.io/monaco-ai/.
 
-## Testes realizados
+## Testes
 
-Foram aprovadas 31 verificações automatizadas em Chromium: sintaxe, interface, chat, aritmética, memória, correções, limites de armazenamento, geração de código, prévia executável, SVG, rotina, layout móvel e ausência de requisições a modelos pré-treinados. Consulte `RELATORIO-TESTES.md`.
-
-Os testes não substituem ensaios em celulares físicos nem confirmam a disponibilidade pública do GitHub Pages.
+O relatório RELATORIO-TESTES.md descreve a cobertura e as limitações. Na suíte atual, **44 de 44 verificações automatizadas passaram** em Chromium, incluindo modelos interativos, exportação PNG, respostas simuladas das fontes e bloqueios de privacidade. As respostas das APIs de pesquisa foram simuladas nos testes; isso não confirma a disponibilidade das fontes na rede real ou instalação em aparelhos físicos.
