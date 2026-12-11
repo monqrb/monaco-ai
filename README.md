@@ -1,24 +1,43 @@
-# Monaco AI
+# Monaco AI — núcleo autoral local
 
-Aplicativo PWA com navegação lateral, nova conversa, histórico recente e campo de mensagem fixo no rodapé. Identidade visual própria com monograma M, vinho e bege.
+Aplicativo PWA em português com chat, histórico local, programação, composições SVG, arquivos, rotina e microjogos. A interface usa vinho, bege e um monograma M.
+
+## O que é a Monaco Core
+
+A Monaco Core foi escrita em JavaScript para este projeto. Ela não carrega WebLLM, Qwen, pesos de redes neurais ou outro modelo pré-treinado. Também não usa chave de API paga e não exige WebGPU.
+
+O núcleo combina roteamento por intenção, regras de diálogo, parser matemático seguro, busca local por palavras-chave, memória explícita, geradores estruturados HTML/CSS/JavaScript/Python, análise estática simples de código e composições SVG por formas e padrões.
+
+## Aprendizagem: o que faz e o que não faz
+
+A Monaco guarda informações que a pessoa fornece e pode recuperá-las em conversas futuras no mesmo navegador. Correções são armazenadas como exemplos e preferências. Os dados ficam no armazenamento local do aparelho e podem ser exportados ou apagados.
+
+Isso **não é treinamento de uma rede neural**. O programa não altera pesos, não aprende sozinho pela internet e não adquire conhecimento geral como um grande modelo de linguagem. Ele responde usando suas regras, ferramentas e o conteúdo salvo. Quando não encontra base suficiente, deve admitir a limitação.
+
+## Capacidades e limites
+
+- Texto: respostas guiadas por regras, rascunhos, revisão simples, resumos por relevância de frases e planos estruturados. Não tem compreensão aberta ou fluência geral de um LLM.
+- Programação: gera estruturas iniciais reutilizáveis, analisa padrões e permite editar/testar a prévia. Não substitui uma pessoa desenvolvedora nem garante que qualquer pedido arbitrário resulte em software completo.
+- Imagens: compõe SVGs vetoriais (cartões, flores, bolos, paisagens, corações e desenhos simples); não gera fotografias realistas.
+- Arquivos: a extração de PDF pode carregar uma biblioteca gratuita quando a função é usada. Imagens anexadas são exibidas, mas não interpretadas semanticamente pelo núcleo.
+- Pesquisa: usa fontes externas e mecanismos de busca; requer internet.
+- Armazenamento: conversas, fatos, documentos, projetos e rotina ficam neste navegador. Não há sincronização automática entre dispositivos.
+
+## Gratuito e privacidade
+
+O núcleo funciona localmente, sem cadastro, API paga, assinatura ou download de pesos de modelos. Bibliotecas auxiliares de PDF e ZIP podem ser baixadas da internet quando usadas. Os dados salvos permanecem no navegador até serem exportados ou apagados.
 
 ## Publicação gratuita no GitHub Pages
 
-1. Em **Settings → Pages**, escolha **Deploy from a branch**.
-2. Selecione a branch **main** e a pasta **/(root)**.
-3. Salve e aguarde a publicação.
+1. Abra **Settings → Pages**.
+2. Em **Build and deployment**, selecione **Deploy from a branch**.
+3. Escolha `main` e a pasta `/(root)`.
+4. Salve e aguarde a publicação.
 
-Endereço esperado: `https://monqrb.github.io/monaco-ai/`.
+Endereço esperado: https://monqrb.github.io/monaco-ai/.
 
-## IA local
+## Testes realizados
 
-A Monaco Core usa WebLLM e um modelo existente executado no navegador, sem chave de API. O uso depende de WebGPU e da memória disponível no aparelho. A primeira ativação precisa de internet e pode baixar arquivos grandes.
+Foram aprovadas 31 verificações automatizadas em Chromium: sintaxe, interface, chat, aritmética, memória, correções, limites de armazenamento, geração de código, prévia executável, SVG, rotina, layout móvel e ausência de requisições a modelos pré-treinados. Consulte `RELATORIO-TESTES.md`.
 
-A personalidade e as instruções próprias personalizam um modelo existente; isso não significa que uma IA de base tenha sido treinada do zero.
-
-## Limitações
-
-- O navegador precisa oferecer WebGPU para executar a IA local.
-- Imagens anexadas podem ser exibidas, mas o modelo de texto não as interpreta automaticamente.
-- A gravação de áudio anexa o arquivo; não há transcrição automática garantida.
-- Conversas, tarefas e projetos são mantidos no armazenamento local do navegador.
+Os testes não substituem ensaios em celulares físicos nem confirmam a disponibilidade pública do GitHub Pages.
