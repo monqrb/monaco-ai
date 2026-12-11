@@ -1,6 +1,6 @@
 # Monaco AI
 
-Aplicativo web instalável (PWA), em português, com identidade visual em vinho e bege. Reúne assistente generativo, estúdio vetorial, programação, análise de arquivos, rotina e microjogos.
+Aplicativo PWA com experiência de conversa organizada, menu lateral, histórico local de conversas, identidade em vinho e bege e mascote de macaquinho em estilo emoji.
 
 ## Publicação gratuita no GitHub Pages
 
@@ -13,14 +13,12 @@ Endereço esperado: `https://monqrb.github.io/monaco-ai/`.
 
 ## Monaco Core
 
-A interface não oferece seletor de modelos. A Monaco tenta iniciar automaticamente o Qwen 3.5 de 2B parâmetros e, caso o dispositivo não tenha memória suficiente, tenta uma variante de 0,8B. O modelo roda no navegador via WebLLM/WebGPU, sem chave de API. A primeira ativação baixa os arquivos do modelo e pode consumir alguns gigabytes de memória/armazenamento; a disponibilidade depende do navegador e do aparelho.
+A interface não mostra seletor de modelos. A Monaco tenta iniciar automaticamente o modelo local disponível e depende de navegador compatível com WebGPU. A primeira ativação baixa os arquivos do modelo e pode consumir bastante memória e armazenamento.
 
-A personalidade, o formato de resposta e as instruções de qualidade da Monaco são definidos por um prompt de sistema próprio. Isso personaliza um modelo existente; não significa que uma nova IA de base foi treinada do zero.
+A personalidade e as instruções da Monaco são definidas por um prompt próprio. Isso personaliza um modelo existente; não significa que uma IA de base foi treinada do zero.
 
-## Limitações importantes
+## Limitações
 
-- A geração local de texto exige WebGPU e navegador compatível.
-- A versão atual do modelo local é voltada a texto; imagens anexadas são exibidas, mas não interpretadas pelo modelo, e áudio não é transcrito automaticamente.
-- O estúdio cria SVGs e não substitui um gerador de imagens fotorealistas.
-- Tarefas, anotações e projetos ficam no armazenamento local do navegador, sem sincronização automática entre aparelhos.
-- A interface pode ser instalada como PWA depois de publicada por HTTPS; a primeira ativação da IA precisa de internet.
+- A geração local de texto depende de WebGPU e do aparelho.
+- A primeira ativação da IA exige internet.
+- Conversas, tarefas, anotações e projetos são guardados no armazenamento local do navegador.

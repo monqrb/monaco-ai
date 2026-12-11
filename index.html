@@ -3,16 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#591b31">
+<meta name="theme-color" content="#6b263f">
 <meta name="description" content="Monaco AI — inteligência generativa, criação, programação e organização.">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="./icons/monaco-mark.svg">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <title>Monaco AI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5eee6;color:#4d2034;font-family:Inter,system-ui,sans-serif}main{text-align:center;padding:28px}img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 35px #551a3025}h1{font:500 29px Georgia,serif;margin:15px 0 5px}p{font-size:13px;color:#887177}.track{height:5px;width:190px;background:#e9ddd4;border-radius:9px;overflow:hidden;margin:20px auto}.track span{display:block;height:100%;width:45%;background:#752c47;border-radius:9px;animation:load 1.2s ease-in-out infinite alternate}@keyframes load{to{width:96%}}#error{max-width:340px;color:#8b3548;font-size:12px}
 </style>
-</head>
+<style id="monaco-chat-redesign">
+:root{--wine:#6b263f;--wine2:#7c304b;--beige:#f0ddc5;--beige2:#f7ebdc;--paper:#f4e8d9;--ink:#492a37;--muted:#927d7c;--line:#e4d0ba;--shadow:0 14px 38px rgba(82,35,53,.1)}
+html,body{background:var(--paper)!important;color:var(--ink)}
+.sidebar{width:270px!important;background:#ead7c0!important;color:#583245!important;padding:20px 15px!important;border-right:1px solid #ddc5ac;box-shadow:8px 0 30px #4c26330d;transition:transform .25s ease!important}
+.brand{padding:3px 9px 20px!important;gap:11px!important}
+.brand-mark{background:var(--wine)!important;color:#f7e8d4!important;border:0!important;border-radius:14px!important;width:44px!important;height:44px!important;font-size:25px!important;box-shadow:0 6px 15px #6b263f24}
+.brand-name{font:600 20px Georgia,serif!important;letter-spacing:.2px!important;color:#59243c!important}
+.brand-sub{font-size:8px!important;letter-spacing:1.2px!important;color:#98756e!important}
+.nav-label{color:#9c7d73!important;font-size:9px!important;letter-spacing:1.4px!important}
+.nav button{color:#6c4a57!important;border-radius:11px!important;padding:10px 12px!important;font-size:12px!important}
+.nav button:hover,.nav button.active{background:#f8ecdc!important;color:#60253e!important}
+.nav button.active{box-shadow:inset 3px 0 #78304a,0 2px 9px #6b263f0c!important}
+.side-bottom{border-color:#d7bea5!important;color:#856d6d!important}
+.main{margin-left:270px!important;background:var(--paper)!important;transition:margin-left .25s ease}
+.topbar{height:62px!important;background:rgba(249,240,228,.94)!important;border-bottom:1px solid var(--line)!important;padding:0 24px!important;backdrop-filter:blur(14px)}
+.top-title{font:600 16px Georgia,serif!important;color:#5b263e!important}
+.top-sub{font-size:10px!important;color:#987f7d!important}
+.content{max-width:none!important;padding:18px 28px 30px!important}
+.page#page-chat{min-height:calc(100dvh - 62px)}
+#page-chat .page-head{display:none!important}
+#page-chat .chat-layout{display:block!important;max-width:980px;margin:0 auto}
+#page-chat .chat-side{display:none!important}
+#page-chat .chat-shell{height:calc(100dvh - 220px)!important;min-height:440px!important;max-width:920px;margin:0 auto;display:flex!important;flex-direction:column!important;background:transparent;border:0;box-shadow:none}
+#page-chat .chat-messages{flex:1;background:transparent!important;max-width:850px;width:100%;margin:0 auto;padding:24px 20px;gap:22px;scroll-behavior:smooth}
+#page-chat .msg{max-width:88%;font-size:14px;line-height:1.75;border:0!important;box-shadow:none!important}
+#page-chat .msg.user{background:#ead4bd!important;color:#54283d!important;border-radius:18px 18px 5px 18px!important;padding:12px 16px}
+#page-chat .msg.ai{background:transparent!important;color:#47313b!important;padding:0 0 0 42px;position:relative}
+#page-chat .msg.ai:before{content:"🐵";position:absolute;left:0;top:0;width:31px;height:31px;border-radius:11px;background:#6b263f;color:#f3e6d5;display:grid;place-items:center;font-size:19px}
+#page-chat .msg-meta{font-size:9px;letter-spacing:1.25px;color:#966d78!important;opacity:1!important}
+#page-chat .composer{max-width:850px;width:100%;margin:0 auto;padding:11px 12px!important;background:#fffaf3!important;border:1px solid #dfc5aa!important;border-radius:24px!important;box-shadow:0 9px 28px #6b263f17}
+#page-chat .compose-row{align-items:flex-end;gap:8px}
+#page-chat .compose-row textarea{background:transparent!important;border:0!important;box-shadow:none!important;resize:none;min-height:44px;max-height:150px;color:#4a2d39}
+#page-chat .compose-row textarea:focus{outline:0!important}
+#page-chat .compose-row .btn{background:var(--wine)!important;color:#fff5e9!important;border-radius:50%!important;width:40px;height:40px;padding:0!important;font-size:0!important;min-width:40px!important}
+#page-chat .compose-row .btn:after{content:"↑";font-size:23px;font-weight:400}
+#page-chat .attach-list{padding:0 6px}
+#page-chat .chat-layout .chat-shell .composer{position:relative}
+#page-chat .msg img{max-width:min(320px,85%);border-radius:13px}
+.monaco-new-chat{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:0 0 12px;padding:11px 14px;border:1px solid #d2b797;border-radius:13px;background:#f9ecdc;color:#622940;font-size:12px;font-weight:750;box-shadow:0 3px 11px #6b263f0b}
+.monaco-new-chat:hover{background:#fff7ec}
+.monaco-new-chat span{font-size:19px;font-weight:400}
+.monaco-history-label{font-size:9px;letter-spacing:1.3px;color:#997c73;padding:16px 10px 7px;font-weight:800}
+.monaco-history{display:grid;gap:3px;overflow:auto;max-height:33vh}
+.monaco-history button{display:block;width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border:0;background:transparent;color:#72515d;padding:8px 10px;border-radius:9px;font-size:11px}
+.monaco-history button:hover,.monaco-history button.active{background:#f7e9d9;color:#60253e}
+.monaco-top-left{display:flex;align-items:center;gap:12px}
+.monaco-menu-toggle{height:36px;width:36px;border:1px solid #e0cbb7;border-radius:11px;background:#f8ecdc;color:#6b263f;font-size:17px}
+.monaco-chat-toolbar{max-width:920px;margin:0 auto 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid #e6d2bd}
+.monaco-toolbar-title strong{display:block;font-size:13px;color:#5b263e}
+.monaco-toolbar-title small{display:block;font-size:10px;color:#987f7d}
+.monaco-toolbar-actions{display:flex;align-items:center;gap:8px}
+.monaco-toolbar-actions .btn{padding:8px 12px;font-size:10px;border-radius:10px}
+.monaco-model-info{max-width:300px;font-size:9px;line-height:1.35;color:#947d79}
+.monaco-model-info .progress{height:4px;margin-top:5px;background:#e6d3c0}
+.monaco-model-info .progress span{background:linear-gradient(90deg,#6b263f,#b88b6b)}
+.monaco-welcome{max-width:710px;margin:10px auto 24px;padding:26px 18px;text-align:center}
+.monaco-welcome .monaco-emoji{margin:0 auto 15px;width:68px;height:68px;border-radius:22px;background:#6b263f;color:#f4e4d1;display:grid;place-items:center;font-size:38px;box-shadow:0 11px 24px #6b263f24}
+.monaco-welcome .eyebrow{color:#9b6d71;letter-spacing:2px;font-size:9px}
+.monaco-welcome h2{font:500 clamp(28px,4vw,42px)/1.15 Georgia,serif;color:#55243a;margin:8px 0}
+.monaco-welcome p{font-size:12px;line-height:1.7;color:#8c7778;max-width:460px;margin:0 auto}
+.monaco-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:640px;margin:23px auto 0;text-align:left}
+.monaco-suggestions button{border:1px solid #e1cbb4;border-radius:14px;background:#fff9f0;padding:12px;text-align:left;color:#5b3346;transition:.17s}
+.monaco-suggestions button:hover{background:#fffdfa;border-color:#bb917c;transform:translateY(-2px)}
+.monaco-suggestions b{display:block;font-size:11px}
+.monaco-suggestions small{display:block;margin-top:3px;font-size:9px;color:#9a8180}
+body.monaco-collapsed .sidebar{transform:translateX(-105%)}
+body.monaco-collapsed .main{margin-left:0!important}
+@media(max-width:760px){
+ .sidebar{display:flex!important;position:fixed!important;inset:0 auto 0 0!important;width:min(300px,86vw)!important;height:100dvh!important;z-index:70!important;transform:translateX(-105%);padding:calc(16px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))!important;box-shadow:18px 0 45px #32162238}
+ body.monaco-sidebar-open .sidebar{transform:translateX(0)}
+ body.monaco-sidebar-open:after{content:"";position:fixed;inset:0;background:#2d14204f;backdrop-filter:blur(2px);z-index:65}
+ .main{margin-left:0!important;padding-bottom:0!important}
+ .topbar{height:58px!important;padding:0 12px!important;z-index:60}
+ .top-sub{display:none!important}
+ .content{padding:5px 12px 10px!important}
+ #page-chat .chat-shell{height:calc(100dvh - 185px)!important;min-height:400px!important}
+ #page-chat .chat-messages{padding:15px 4px;gap:18px}
+ #page-chat .msg{max-width:94%;font-size:13px}
+ #page-chat .msg.ai{padding-left:37px}
+ #page-chat .msg.ai:before{width:27px;height:27px;font-size:16px}
+ #page-chat .composer{padding:7px 8px!important;border-radius:21px!important}
+ #page-chat .compose-row{gap:4px}
+ #page-chat .compose-row textarea{min-height:40px;font-size:12px;padding:8px 4px}
+ #page-chat .compose-row .btn{width:34px;height:34px;min-width:34px!important}
+ .monaco-chat-toolbar{min-height:47px}
+ .monaco-toolbar-title small{font-size:9px}
+ .monaco-model-info{display:none}
+ .monaco-welcome{padding:14px 3px 18px}
+ .monaco-welcome .monaco-emoji{width:58px;height:58px;border-radius:18px;font-size:32px;margin-bottom:12px}
+ .monaco-welcome h2{font-size:28px}
+ .monaco-welcome p{font-size:11px}
+ .monaco-suggestions{grid-template-columns:1fr;gap:7px;margin-top:16px;max-width:410px}
+ .monaco-suggestions button{padding:10px 12px}
+ .monaco-suggestions b{font-size:10px}
+ .mobile-nav{display:none!important}
+}
+@media(max-width:380px){.monaco-toolbar-actions .btn{padding:7px 8px;font-size:9px} .monaco-suggestions button{padding:9px}}
+</style></head>
 <body><main><img src="./icons/monaco-mark.png" alt="Monaco AI"><h1>Monaco AI</h1><p>Preparando seu espaço para criar e realizar…</p><div class="track"><span></span></div><div id="error"></div></main>
 <script>
 (async()=>{
@@ -25,4 +122,73 @@
   const html=await new Response(stream).text();
   document.open();document.write(html);document.close();
 })().catch(error=>{document.getElementById('error').textContent=error.message+' Atualize a página e tente novamente.'});
+</script><script>
+(function(){
+ const $=s=>document.querySelector(s), $=s=>Array.from(document.querySelectorAll(s));
+ const side=$('.sidebar'), page=$('#page-chat'), messages=$('#messages');
+ if(!side||!page||!messages)return;
+ document.body.classList.add('monaco-chat-app');
+ const logo=$('.brand-mark');if(logo){logo.textContent='🐵';logo.setAttribute('aria-label','Mascote Monaco')}
+ const brandName=$('.brand-name');if(brandName)brandName.textContent='Monaco';
+ const brandSub=$('.brand-sub');if(brandSub)brandSub.textContent='SEU ESPAÇO INTELIGENTE';
+ const nav=$('#sideNav');
+ const sideNew=document.createElement('button');sideNew.type='button';sideNew.className='monaco-new-chat';sideNew.id='monacoSideNew';sideNew.innerHTML='<span>＋</span> Nova conversa';
+ if(nav)side.insertBefore(sideNew,nav);
+ const historyLabel=document.createElement('div');historyLabel.className='monaco-history-label';historyLabel.textContent='CONVERSAS RECENTES';
+ const historyList=document.createElement('div');historyList.className='monaco-history';historyList.id='monacoHistory';
+ const foot=$('.side-bottom');if(foot){side.insertBefore(historyLabel,foot);side.insertBefore(historyList,foot)}else{side.append(historyLabel,historyList)}
+ const topbar=$('.topbar');
+ if(topbar){
+  const title=$('.top-title')?.parentElement;
+  const left=document.createElement('div');left.className='monaco-top-left';
+  const menu=document.createElement('button');menu.type='button';menu.className='monaco-menu-toggle';menu.id='monacoMenu';menu.textContent='☰';menu.setAttribute('aria-label','Abrir menu');
+  topbar.insertBefore(left,topbar.firstChild);left.append(menu);if(title)left.append(title);
+  menu.onclick=()=>{if(matchMedia('(max-width:760px)').matches)document.body.classList.toggle('monaco-sidebar-open');else document.body.classList.toggle('monaco-collapsed')};
+ }
+ const closeMenu=()=>document.body.classList.remove('monaco-sidebar-open');
+ document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))setTimeout(closeMenu,0)});
+ const pageHead=page.querySelector('.page-head');if(pageHead)pageHead.style.display='none';
+ const layout=page.querySelector('.chat-layout');
+ const toolbar=document.createElement('div');toolbar.className='monaco-chat-toolbar';
+ const title=document.createElement('div');title.className='monaco-toolbar-title';title.innerHTML='<strong>Conversa</strong><small>Seu espaço para pensar em voz alta.</small>';
+ const actions=document.createElement('div');actions.className='monaco-toolbar-actions';
+ const info=document.createElement('div');info.className='monaco-model-info';
+ const status=$('#modelStatus'),progress=$('#modelProgress'),load=$('#loadModelBtn'),newChat=$('#newChatBtn');
+ if(status)info.append(status);
+ if(progress&&progress.parentElement)info.append(progress.parentElement);
+ if(load){load.textContent='✦ Ativar Monaco';load.classList.add('small');actions.append(load)}
+ if(newChat){newChat.textContent='＋ Nova conversa';newChat.classList.add('small');newChat.classList.add('btn','soft');actions.append(newChat)}
+ if(info.childNodes.length)actions.append(info);
+ toolbar.append(title,actions);
+ if(layout)page.insertBefore(toolbar,layout);else page.insertBefore(toolbar,page.firstChild);
+ const sidePanel=page.querySelector('.chat-side');if(sidePanel)sidePanel.style.display='none';
+ const select=$('#modelSelect');if(select){const field=select.closest('.field');if(field)field.remove()}
+ const welcome=document.createElement('div');welcome.className='monaco-welcome';welcome.id='monacoWelcome';
+ welcome.innerHTML='<div class="monaco-emoji">🐵</div><div class="eyebrow">OLÁ, EU SOU A MONACO</div><h2>O que vamos criar hoje?</h2><p>Converse comigo, tire dúvidas, organize uma ideia ou comece um projeto. Vamos construir passo a passo.</p><div class="monaco-suggestions"><button data-seed="Ajude-me a organizar esta ideia em etapas claras e prioridades."><b>✦ Organizar uma ideia</b><small>Transforme pensamentos em planos.</small></button><button data-seed="Escreva ou revise este texto com linguagem clara e natural:"><b>✎ Escrever melhor</b><small>Mensagens, textos e conteúdos.</small></button><button data-seed="Ajude-me a criar ou corrigir este código e explique a solução:"><b>⌘ Criar com código</b><small>Comece um projeto do zero.</small></button><button data-seed="Explique este assunto com simplicidade e exemplos práticos:"><b>◎ Aprender algo</b><small>Entenda um assunto com clareza.</small></button></div>';
+ messages.parentElement.insertBefore(welcome,messages);
+ const STORE='monaco-chat-history-v1';
+ let history=[];try{history=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){history=[]}
+ const getMessages=()=>{try{return typeof state!=='undefined'&&Array.isArray(state.chat)?state.chat:[]}catch(e){return []}};
+ let activeId=localStorage.getItem(STORE+':active')||'';
+ let active=history.find(c=>c.id===activeId);
+ if(!active){active={id:'m'+Date.now().toString(36),title:'Nova conversa',messages:getMessages(),updated:Date.now()};history.unshift(active);activeId=active.id}
+ if(!history.length)history=[active];
+ const saveHistory=()=>{try{localStorage.setItem(STORE,JSON.stringify(history.slice(0,30)));localStorage.setItem(STORE+':active',activeId)}catch(e){}};
+ const sync=()=>{active.messages=getMessages().slice(-60);active.updated=Date.now();const first=active.messages.find(m=>m.role==='user');if(first&&first.text){const t=String(first.text).replace(/\s+/g,' ').trim();active.title=t.slice(0,40)+(t.length>40?'…':'')}saveHistory();renderHistory()};
+ function renderHistory(){historyList.innerHTML='';history.slice().sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,15).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.title||'Nova conversa';b.dataset.monacoConversation=c.id;if(c.id===activeId)b.classList.add('active');historyList.append(b)})}
+ function showWelcome(){welcome.style.display='block';messages.style.display='none'}
+ function showMessages(){welcome.style.display='none';messages.style.display='flex'}
+ function startNew(){sync();active={id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:'Nova conversa',messages:[],updated:Date.now()};activeId=active.id;history.unshift(active);try{state.chat=[];state.activeConversationId=activeId;saveState()}catch(e){}messages.innerHTML='';showWelcome();saveHistory();renderHistory();if(typeof navigate==='function')navigate('chat');closeMenu()}
+ function openChat(id){sync();const c=history.find(x=>x.id===id);if(!c)return;active=c;activeId=c.id;try{state.chat=c.messages||[];state.activeConversationId=activeId;saveState();messages.innerHTML='';if(typeof renderChatHistory==='function')renderChatHistory();else (state.chat||[]).forEach(m=>{const n=document.createElement('div');n.className='msg '+(m.role==='user'?'user':'ai');n.textContent=m.text||'';messages.append(n)})}catch(e){}if(getMessages().length)showMessages();else showWelcome();saveHistory();renderHistory();if(typeof navigate==='function')navigate('chat');closeMenu()}
+ if(!getMessages().length){messages.innerHTML='';showWelcome()}else{showMessages();sync()}
+ if(load)load.textContent='✦ Ativar Monaco';
+ if(newChat)newChat.onclick=startNew;
+ sideNew.onclick=startNew;
+ welcome.querySelectorAll('[data-seed]').forEach(b=>b.addEventListener('click',()=>{const input=$('#chatInput');if(input){input.value=b.dataset.seed;input.focus()}}));
+ historyList.addEventListener('click',e=>{const b=e.target.closest('[data-monaco-conversation]');if(b)openChat(b.dataset.monacoConversation)});
+ const observer=new MutationObserver(()=>{if(getMessages().length){showMessages();sync()}});
+ observer.observe(messages,{childList:true,subtree:true,characterData:true});
+ if(typeof navigate==='function')navigate('chat');
+ renderHistory();
+})();
 </script></body></html>

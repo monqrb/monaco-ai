@@ -1,9 +1,8 @@
 /* Monaco AI — cache versionado do aplicativo e do pacote compactado. */
-const CACHE_NAME = 'monaco-ai-shell-v4';
+const CACHE_NAME = 'monaco-ai-shell-v5';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest', './sw.js',
-  './icons/icon-192.png', './icons/icon-512.svg', './icons/icon-512-maskable.svg',
-  './icons/apple-touch-icon.png', './icons/monaco-mark.png',
+  './icons/monaco-mark.svg', './icons/apple-touch-icon.png',
   './app-release-v2-1.b64', './app-release-v2-2.b64', './app-release-v2-3.b64',
   './app-release-v2-4.b64', './app-release-v2-5.b64', './app-release-v2-6.b64'
 ];
