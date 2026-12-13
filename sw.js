@@ -1,5 +1,5 @@
 /* Monaco AI — cache limpo e versionado. */
-const CACHE_NAME = 'doca-ai-shell-v11';
+const CACHE_NAME = 'doca-ai-shell-v12';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest', './sw.js',
   './icons/doca-mark.svg', './icons/doca-mark.svg'
@@ -15,6 +15,8 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Never cache API responses: DOCA.1 health and chat must always reach the server.
+  if (url.pathname.includes('/api/')) return;
   if (request.mode === 'navigate') {
     event.respondWith((async () => { try { const response = await fetch(request); if (response.ok) { const cache = await caches.open(CACHE_NAME); cache.put('./index.html', response.clone()); } return response; } catch (error) { return (await caches.match('./index.html')) || (await caches.match('./')); } })());
     return;
