@@ -2,8 +2,7 @@
 const CACHE_NAME = 'doca-ai-shell-v10';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest', './sw.js',
-  './icons/doca-mark.svg', './icons/icon-192.png', './icons/icon-512.svg',
-  './icons/icon-512-maskable.svg', './icons/apple-touch-icon.png'
+  './icons/doca-mark.svg', './icons/doca-mark.svg'
 ];
 self.addEventListener('install', event => {
   event.waitUntil((async () => { const cache = await caches.open(CACHE_NAME); await cache.addAll(APP_SHELL); await self.skipWaiting(); })());
