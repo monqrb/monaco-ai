@@ -25,13 +25,13 @@ GitHub Pages publica somente arquivos estáticos. Ele não executa a pasta `func
 
 ## Como publicar o servidor gratuitamente
 
-A API foi preparada para **Cloudflare Pages Functions**. O plano gratuito do Cloudflare Workers, que executa essas funções, tem limites de uso; eles são adequados para testar um classificador pequeno, não para hospedar um LLM grande.
+A API foi preparada para **Cloudflare Pages Functions**. No plano gratuito do Cloudflare Workers, as Pages Functions têm limite de 100.000 requisições por dia, 10 ms de CPU por requisição e 128 MB de memória. Esses limites podem atender a um classificador muito pequeno, mas não a um LLM grande.
 
 1. Crie uma conta gratuita no Cloudflare.
 2. Acesse **Workers & Pages** e escolha **Create application → Pages → Connect to Git**.
 3. Conecte sua conta GitHub e selecione o repositório `monqrb/monaco-ai`.
 4. Escolha a branch `main` e nomeie o projeto `doca-ai` (se estiver disponível).
-5. Deixe o comando de build vazio e indique `./` como diretório de saída.
+5. Use `exit 0` como comando de build e indique `./` como diretório de saída.
 6. Conclua a publicação. A Cloudflare Pages detecta as funções em `functions/api/`.
 7. Abra `https://SEU-PROJETO.pages.dev/api/health`. A resposta deve trazer `"model":"DOCA.1"`.
 8. Abra o endereço raiz `https://SEU-PROJETO.pages.dev/`. O chat deve mostrar **DOCA.1 conectado**.
