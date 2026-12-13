@@ -2,8 +2,8 @@
 
 ## Alterações verificadas no código
 
-- Integração do WebLLM por importação dinâmica, sem token de API.
-- Uso da família Qwen 3 com seleção em cascata: 4B, 1.7B e 0.6B.
+- Integração do WebLLM v0.2.89 por importação dinâmica, sem token de API.
+- Uso da família Qwen 3.5 com seleção em cascata: 4B, 2B e 0.8B.
 - Carregamento automático do modelo ao abrir o chat e botão para tentar carregar novamente.
 - Chat principal e ferramenta de programação direcionados ao modelo neural local.
 - A pesquisa automática pode alimentar o modelo com os resultados recuperados e suas referências.
@@ -14,12 +14,12 @@
 ## Testes realizados nesta alteração
 
 - O JavaScript embutido em `index.html` foi analisado pelo mecanismo JavaScript do ambiente e passou sem erro de sintaxe.
-- Foram conferidas as referências aos três modelos Qwen 3, a chamada WebLLM, o carregamento automático, o uso neural no chat e na ferramenta de programação, e a ausência dos antigos campos de token na interface.
-- O service worker foi atualizado para um novo nome de cache.
+- Foram verificadas as referências aos três modelos Qwen 3.5, a chamada WebLLM, o carregamento automático, o uso neural no chat e na ferramenta de programação, e a ausência dos antigos campos de token na interface.
+- O service worker usa o novo cache versionado `doca-ai-shell-v11`.
 
 ## O que ainda não foi possível testar aqui
 
-- O carregamento efetivo dos pesos Qwen 3 em uma GPU WebGPU.
+- O carregamento efetivo dos pesos Qwen 3.5 em uma GPU WebGPU.
 - Uma conversa real executada pelo modelo no navegador.
 - O comportamento em celulares e computadores com diferentes quantidades de memória.
 - A implantação pública e a instalação da PWA.
