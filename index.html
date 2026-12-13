@@ -874,7 +874,7 @@ function renderResearchResults(sources){
   sources.forEach(source=>{const item=document.createElement('article');item.className='web-result';const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title;item.appendChild(link);const snippet=document.createElement('p');snippet.textContent=source.snippet||'';item.appendChild(snippet);const meta=document.createElement('small');meta.textContent=[source.provider,source.domain,source.date].filter(Boolean).join(' • ');item.appendChild(meta);box.appendChild(item)});
 }
 let docaNeuralEngine=null,docaNeuralLoading=null,docaNeuralModelId=null;
-const DOCA_NEURAL_MODELS=['Qwen3-4B-q4f16_1-MLC','Qwen3-1.7B-q4f16_1-MLC','Qwen3-0.6B-q4f16_1-MLC'];
+const DOCA_NEURAL_MODELS=['Qwen3.5-4B-q4f16_1-MLC','Qwen3.5-2B-q4f16_1-MLC','Qwen3.5-0.8B-q4f16_1-MLC'];
 function setDocaModelProgress(message,progress){
   const status=$('#modelStatus'),bar=$('#modelProgress'),wrap=$('#modelProgressWrap');
   if(status)status.textContent=message;if(wrap)wrap.hidden=false;
@@ -897,7 +897,7 @@ async function ensureDocaNeuralLoaded(){
     const adapter=await navigator.gpu.requestAdapter();
     if(!adapter)throw new Error('Não foi possível acessar uma GPU compatível com WebGPU neste aparelho.');
     setDocaModelProgress('Preparando a biblioteca de inteligência neural…',0.05);
-    const webllm=await import('https://esm.run/@mlc-ai/web-llm@0.2.87');
+    const webllm=await import('https://esm.run/@mlc-ai/web-llm@0.2.89');
     if(typeof webllm.CreateMLCEngine!=='function')throw new Error('A biblioteca neural não disponibilizou o mecanismo de execução.');
     const memory=Number(navigator.deviceMemory||8);
     const models=memory<=4?DOCA_NEURAL_MODELS.slice(1):DOCA_NEURAL_MODELS.slice();
