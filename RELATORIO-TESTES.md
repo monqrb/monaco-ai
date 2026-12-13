@@ -1,29 +1,27 @@
-# Relatório de testes — Monaco AI 1.2.0
+# Relatório de validação — Doca AI com modelo neural local
 
-**Resultado:** 44 de 44 verificações automatizadas passaram em Chromium.
+## Alterações verificadas no código
 
-## Cobertura
+- Integração do WebLLM por importação dinâmica, sem token de API.
+- Uso da família Qwen 3 com seleção em cascata: 4B, 1.7B e 0.6B.
+- Carregamento automático do modelo ao abrir o chat e botão para tentar carregar novamente.
+- Chat principal e ferramenta de programação direcionados ao modelo neural local.
+- A pesquisa automática pode alimentar o modelo com os resultados recuperados e suas referências.
+- Limpeza das antigas configurações de token do armazenamento local.
+- Remoção do botão de geração fotográfica neural que dependia de um token externo; o estúdio mantém as artes vetoriais.
+- Atualização da versão do cache PWA para renovar a interface.
 
-- Interface 1.2 e visual editorial refinado; preferências e pesquisa automática inicialmente habilitada.
-- Roteamento de pesquisa por intenção e respeito ao botão para desligar a pesquisa automática.
-- Bloqueio da busca automática para anexos, textos longos, e-mails, CPF, credenciais e sinais de dados pessoais de saúde; pergunta geral sobre CPF continua elegível.
-- Consultas de pesquisa simuladas para Wikimedia, GDELT, Crossref, Stack Overflow e Open Library.
-- Links HTTPS, domínio/provedor, trechos e data do índice GDELT identificada corretamente.
-- Aviso dos limites: os trechos não constituem verificação independente de cada afirmação.
-- Fontes ligadas às mensagens e mantidas no histórico.
-- Tratamento honesto quando uma fonte falha ou fica indisponível.
-- Criação de SVGs para motivos temáticos (capivara, escola, Natal, Bíblia) e variações distintas.
-- Exportação de arte vetorial para PNG pelo navegador.
-- Revisão estática identifica execução dinâmica e CSS incompleto; plano de testes sugere entradas inválidas.
-- Modelos de calculadora, lista de tarefas, formulário, quiz, temporizador, notas, jogo de adivinhação, portfólio e landing page abrem em Chromium e executam suas interações testadas.
-- Persistência local de tarefas e notas nos modelos que a oferecem.
-- Ausência de chamadas a provedores de modelos pré-treinados ou ao gerador de imagem externo nos fluxos verificados.
-- Ausência de erros de JavaScript e console nos cenários da suíte.
+## Testes realizados nesta alteração
 
-## Como foram executados
+- O JavaScript embutido em `index.html` foi analisado pelo mecanismo JavaScript do ambiente e passou sem erro de sintaxe.
+- Foram conferidas as referências aos três modelos Qwen 3, a chamada WebLLM, o carregamento automático, o uso neural no chat e na ferramenta de programação, e a ausência dos antigos campos de token na interface.
+- O service worker foi atualizado para um novo nome de cache.
 
-Playwright automatizou o navegador Chromium com um armazenamento local de teste. As respostas das APIs externas de pesquisa foram **simuladas (mock)** com respostas fixas para testar o processamento, a apresentação dos resultados e o tratamento de falhas. Portanto, os testes não demonstram que as APIs estão acessíveis pela rede real, nem validam a qualidade ou atualidade dos resultados em produção.
+## O que ainda não foi possível testar aqui
 
-## Limites da validação
+- O carregamento efetivo dos pesos Qwen 3 em uma GPU WebGPU.
+- Uma conversa real executada pelo modelo no navegador.
+- O comportamento em celulares e computadores com diferentes quantidades de memória.
+- A implantação pública e a instalação da PWA.
 
-Os testes não equivalem a uma auditoria de segurança ou qualidade, não provam que todo pedido arbitrário terá resposta correta e não substituem um ensaio em aparelhos físicos. A exportação PNG foi exercitada no Chromium de teste. A publicação pública do GitHub Pages e a instalação PWA no celular devem ser conferidas no endereço publicado. A geração de imagem é procedural/vetorial, e a programação usa templates e análise estática.
+Esses testes dependem de um navegador físico com WebGPU, acesso aos servidores de distribuição e memória gráfica suficiente. A integração não deve ser considerada comprovada em todos os dispositivos até esses ensaios.
