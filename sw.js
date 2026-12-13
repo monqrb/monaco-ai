@@ -1,8 +1,8 @@
 /* Monaco AI — cache limpo e versionado. */
-const CACHE_NAME = 'monaco-ai-shell-v9';
+const CACHE_NAME = 'doca-ai-shell-v10';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest', './sw.js',
-  './icons/monaco-mark.svg', './icons/icon-192.png', './icons/icon-512.svg',
+  './icons/doca-mark.svg', './icons/icon-192.png', './icons/icon-512.svg',
   './icons/icon-512-maskable.svg', './icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', event => {
