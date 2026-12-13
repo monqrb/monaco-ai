@@ -891,9 +891,9 @@ async function sendChat(){
   try{
     const previous=state.chat.slice(0,-1).slice(-12);let sources=[];let answer='';
     const automatic=state.settings.autoResearch!==false&&MonacoCore.shouldResearch(userText);
-    if(automatic){wait.querySelector('.stream-content').textContent='Consultando fontes públicas da internet…';const research=await collectResearch(userText);sources=research.sources;answer=researchNarrative(research);}
-    else if(state.settings.hfToken){wait.querySelector('.stream-content').textContent='Doca está pensando com o modelo generativo conectado…';answer=await callDocaNeuralChat(userText,previous)}
-    else {answer=MonacoCore.answer(userText,previous)}
+    if(automatic){wait.querySelector('.stream-content').textContent='Consultando fontes públicas da internet…';const research=await collectResearch(userText);sources=research.sources;if(state.settings.hfToken&&!files.length){wait.querySelector('.stream-content').textContent='Lendo as fontes e preparando uma resposta…';const sourceContext=research.sources.slice(0,8).map((s,i)=>'['+(i+1)+'] '+s.title+' — '+s.url+'\n'+(s.snippet||'')).join('\n\n');answer=await callDocaNeuralChat('Responda à pergunta usando as fontes abaixo. Diferencie fatos encontrados de inferências, indique incertezas e cite os números das fontes no texto. Se as fontes não forem suficientes, diga isso.\n\nPergunta: '+userText+'\n\nFontes recuperadas:\n'+sourceContext,previous)}else{answer=researchNarrative(research)}}
+    else if(state.settings.hfToken&&!files.length){wait.querySelector('.stream-content').textContent='Doca está pensando com o modelo generativo conectado…';answer=await callDocaNeuralChat(userText,previous)}
+    else {answer=MonacoCore.answer(userText,previous);if(files.length&&state.settings.hfToken)answer+='\n\nPor privacidade, os anexos não foram enviados ao modelo externo. A resposta usou apenas os recursos locais.'}
     wait.remove();addMessage('assistant',answer,[],sources);
   }catch(error){wait.remove();const safe=MonacoCore.answer(userText,state.chat.slice(-12));addMessage('assistant',safe+'\n\nNão consegui concluir a pesquisa automática nesta tentativa.');}
   finally{button.disabled=false;input.focus()}
