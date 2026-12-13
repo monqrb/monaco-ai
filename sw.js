@@ -1,5 +1,5 @@
 /* Monaco AI — cache limpo e versionado. */
-const CACHE_NAME = 'doca-ai-shell-v10';
+const CACHE_NAME = 'doca-ai-shell-v11';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest', './sw.js',
   './icons/doca-mark.svg', './icons/doca-mark.svg'
@@ -8,7 +8,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => { const cache = await caches.open(CACHE_NAME); await cache.addAll(APP_SHELL); await self.skipWaiting(); })());
 });
 self.addEventListener('activate', event => {
-  event.waitUntil((async () => { const keys = await caches.keys(); await Promise.all(keys.filter(key => key.startsWith('monaco-ai-shell-') && key !== CACHE_NAME).map(key => caches.delete(key))); await self.clients.claim(); })());
+  event.waitUntil((async () => { const keys = await caches.keys(); await Promise.all(keys.filter(key => (key.startsWith('monaco-ai-shell-') || key.startsWith('doca-ai-shell-')) && key !== CACHE_NAME).map(key => caches.delete(key))); await self.clients.claim(); })());
 });
 self.addEventListener('fetch', event => {
   const request = event.request;
