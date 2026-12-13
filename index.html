@@ -900,7 +900,8 @@ async function ensureDocaNeuralLoaded(){
     const webllm=await import('https://esm.run/@mlc-ai/web-llm@0.2.89');
     if(typeof webllm.CreateMLCEngine!=='function')throw new Error('A biblioteca neural não disponibilizou o mecanismo de execução.');
     const memory=Number(navigator.deviceMemory||8);
-    const models=memory<=4?DOCA_NEURAL_MODELS.slice(1):DOCA_NEURAL_MODELS.slice();
+    const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
+    const models=(mobile||memory<=6)?DOCA_NEURAL_MODELS.slice(1):DOCA_NEURAL_MODELS.slice();
     let lastError=null;
     for(let i=0;i<models.length;i++){
       const modelId=models[i];
