@@ -106,7 +106,7 @@ async function wikipedia(text){
   return {answer:v.extract,source:{title:v.title||title,url:v.content_urls&&v.content_urls.desktop&&v.content_urls.desktop.page||'https://pt.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'))}};
  }catch(e){return null}
 }
-function response(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}})}
+function response(data,status=200){return new Response(status===204?null:JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}})}
 export async function onRequest({request}){
  const url=new URL(request.url);
  if(request.method==='OPTIONS')return response({ok:true},204);
