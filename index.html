@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102a4c">
-<meta name="description" content="Doca AI — assistente local, memória, criação, programação e organização em uma experiência acolhedora.">
-<meta name="application-name" content="Doca AI">
+<meta name="description" content="DOCA.1 — inteligência autoral, conversa e ferramentas em português.">
+<meta name="application-name" content="DOCA.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Doca AI">
+<meta name="apple-mobile-web-app-title" content="DOCA.1">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icons/doca-mark.svg">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<title>Doca AI</title>
+<title>DOCA.1 — inteligência autoral</title>
 <style>
 :root{--navy:#101d31;--navy2:#172943;--navy3:#203653;--gold:#4c9de8;--gold2:#b7dcff;--ink:#1c2635;--muted:#758197;--line:#e7eaf0;--paper:#f5f6f9;--white:#fff;--green:#1e8a68;--red:#bd5050;--shadow:0 12px 34px rgba(22,34,52,.08);--radius:18px;--bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #4c9de866;outline-offset:2px}a{color:inherit}.app{min-height:100dvh}.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:var(--navy);color:#eaf0f7;padding:24px 16px 20px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:12px;padding:3px 10px 25px}.brand-mark{height:42px;width:42px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-family:Georgia,serif;font-size:27px}.brand-name{font-size:17px;font-weight:800;letter-spacing:2px}.brand-sub{font-size:9px;letter-spacing:2px;color:var(--gold);margin-top:2px}.nav-label{font-size:10px;letter-spacing:1.6px;color:#8392a8;padding:12px 12px 8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c2ccda;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}.nav button:hover,.nav button.active{background:#263954;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--gold)}.ico{width:20px;text-align:center;font-size:17px;flex:none}.side-bottom{margin-top:auto;border-top:1px solid #ffffff18;padding:17px 10px 0;color:#a9b4c5;font-size:11px}.side-bottom strong{color:#e4d1aa}.main{margin-left:252px;min-height:100dvh}.topbar{height:76px;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10}.top-title{font-weight:750;font-size:17px}.top-sub{font-size:11px;color:var(--muted);margin-top:2px}.top-right{display:flex;align-items:center;gap:10px}.connection{font-size:11px;color:var(--green);display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:#22a477;display:inline-block}.avatar{height:36px;width:36px;border-radius:50%;display:grid;place-items:center;background:#f0e5d2;color:#71572c;font-weight:800}.content{max-width:1440px;margin:auto;padding:30px 34px 60px}.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#a17d44;font-weight:800}.h1{font-size:27px;line-height:1.2;margin:5px 0 6px;letter-spacing:-.6px}.lead{color:var(--muted);font-size:13px;max-width:700px}.grid{display:grid;gap:16px}.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 2px 12px #15243b05;min-width:0}.card h3{font-size:14px;margin:0 0 5px}.card p{margin:0;color:var(--muted);font-size:12px}.hero{border-radius:24px;background:linear-gradient(118deg,#101d31 0%,#1c3453 65%,#2c4566 100%);color:white;padding:28px 30px;position:relative;overflow:hidden;min-height:215px;display:flex;align-items:center}.hero:after{content:"M";position:absolute;right:7%;top:-68px;font:300px/1 Georgia,serif;color:#4c9de817}.hero-copy{position:relative;z-index:1;max-width:650px}.hero .eyebrow{color:#e1c896}.hero h1{font-size:31px;margin:9px 0 10px;line-height:1.15;letter-spacing:-.8px}.hero p{color:#c6d0de;max-width:570px;font-size:13px}.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--navy);color:white;font-weight:650;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.gold{background:var(--gold);color:#17263a}.btn.soft{background:#f1f3f7;color:#38475d}.btn.line{background:#fff;color:#33435b;border:1px solid var(--line)}.btn.danger{background:#fff1f1;color:#a43e3e}.btn.small{padding:7px 10px;font-size:11px;border-radius:9px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.actions{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:17px 0}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;align-items:center;gap:12px}.stat-icon{height:38px;width:38px;border-radius:12px;display:grid;place-items:center;background:#f5efe4;color:#8a6a34;font-size:18px}.stat strong{display:block;font-size:21px;line-height:1.2}.stat span:last-child{display:block;font-size:11px;color:var(--muted);margin-top:3px}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.quick-card{border:1px solid var(--line);background:white;border-radius:16px;padding:16px;text-align:left;transition:.18s}.quick-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.quick-card .qicon{font-size:22px;margin-bottom:10px}.quick-card strong{display:block;font-size:13px}.quick-card small{color:var(--muted);font-size:11px}.section-title{font-size:14px;font-weight:750;margin:23px 0 12px}.field{display:grid;gap:6px;min-width:0}.field label{font-size:11px;font-weight:700;color:#59667a}.control{width:100%;border:1px solid #dfe4ec;background:#fff;border-radius:11px;padding:10px 12px;font-size:13px;color:var(--ink);min-width:0}.control::placeholder{color:#a4adba}.control:focus{border-color:var(--gold);outline:3px solid #4c9de824}.field-row{display:flex;gap:10px;align-items:end}.field-row>.field{flex:1}.hint{font-size:10px;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.panel-head{padding:14px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head strong{font-size:13px}.panel-body{padding:17px}.tag{display:inline-flex;align-items:center;border-radius:99px;padding:4px 8px;background:#f2f4f7;color:#637085;font-size:10px;font-weight:650}.tag.green{background:#e8f6f0;color:#18825e}.tag.gold{background:#f8f0e2;color:#8d6b34}.tag.blue{background:#edf3fb;color:#4b6b97}.notice{padding:12px 14px;border-radius:12px;background:#fbf7ef;border:1px solid #eee1c8;color:#705a34;font-size:11px}.empty{padding:30px 15px;text-align:center;color:var(--muted);font-size:12px}.chat-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}.chat-shell{display:flex;flex-direction:column;height:min(70dvh,780px);min-height:480px}.chat-messages{flex:1;overflow:auto;padding:18px;background:#fafbfd;display:flex;flex-direction:column;gap:14px}.msg{max-width:86%;border-radius:15px;padding:12px 14px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#203653;color:white;border-bottom-right-radius:4px}.msg.ai{align-self:flex-start;background:white;border:1px solid var(--line);border-bottom-left-radius:4px}.msg-meta{font-size:9px;opacity:.62;margin-bottom:5px}.msg img{max-width:220px;max-height:180px;object-fit:contain;border-radius:9px;display:block;margin-top:8px}.msg audio{width:230px;max-width:100%;margin-top:8px}.composer{padding:13px;border-top:1px solid var(--line);background:white}.compose-top{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}.compose-row{display:flex;gap:8px;align-items:flex-end}.compose-row textarea{resize:vertical;min-height:46px;max-height:130px;flex:1}.attach-list{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}.attach-chip{font-size:10px;background:#f1f3f7;border-radius:9px;padding:5px 8px;display:flex;gap:6px;align-items:center}.chat-side{display:grid;gap:13px}.model-state{font-size:11px;color:var(--muted);line-height:1.5}.progress{height:6px;background:#edf0f4;border-radius:99px;overflow:hidden;margin-top:9px}.progress>span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}.tool-list{display:grid;gap:6px}.tool-list button{border:1px solid var(--line);background:white;border-radius:10px;padding:9px;text-align:left;font-size:11px;color:#45536a}.tool-list button:hover{border-color:var(--gold)}.editor-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px}.file-tree{background:#15263e;border-radius:16px;color:#dce5f1;padding:14px;min-height:450px}.tree-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:750;margin-bottom:12px}.file-item{width:100%;border:0;background:transparent;color:#b9c6d7;text-align:left;padding:9px 8px;border-radius:8px;font-size:11px;display:flex;gap:8px;align-items:center;overflow:hidden}.file-item span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-item.active,.file-item:hover{background:#2a405e;color:white}.editor-main{display:grid;gap:12px;min-width:0}.codearea{width:100%;min-height:340px;resize:vertical;background:#101d31;color:#e1e8f1;border:0;border-radius:0 0 13px 13px;padding:17px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto}.editor-bar{background:#1c2e48;color:#dce5f1;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;border-radius:13px 13px 0 0;font-size:11px}.code-wrap{border-radius:13px;overflow:hidden;background:#101d31}.code-tools{display:flex;gap:7px;flex-wrap:wrap}.file-analysis{display:grid;gap:10px}.file-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px}.file-icon{height:39px;width:39px;border-radius:11px;background:#f1f3f7;display:grid;place-items:center;font-size:18px}.file-info{flex:1;min-width:0}.file-info strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-info small{font-size:10px;color:var(--muted)}.dropzone{border:1.5px dashed #cbd3df;border-radius:15px;padding:26px;text-align:center;background:#fafbfd}.dropzone.drag{background:#f8f1e5;border-color:var(--gold)}.dropzone .big{font-size:28px}.image-output{min-height:330px;border:1px dashed #d8dee8;border-radius:16px;background:linear-gradient(45deg,#f7f8fa 25%,transparent 25%),linear-gradient(-45deg,#f7f8fa 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f7f8fa 75%),linear-gradient(-45deg,transparent 75%,#f7f8fa 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;display:grid;place-items:center;overflow:hidden}.image-output svg{width:100%;max-height:560px;display:block}.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.game-card{border:1px solid var(--line);background:white;text-align:left;border-radius:15px;padding:17px}.game-card .big{font-size:28px}.game-card strong{display:block;margin:9px 0 3px;font-size:13px}.game-card p{font-size:11px;color:var(--muted)}.game-board{display:grid;gap:9px}.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:470px;margin:10px auto}.memory-tile{aspect-ratio:1;border:0;border-radius:12px;background:#203653;color:white;font-size:26px}.memory-tile.revealed,.memory-tile.done{background:#f3ead9;color:#785a2d}.routine-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.routine-tabs button{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:11px}.routine-tabs button.active{background:#203653;border-color:#203653;color:white}.record{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eef0f4}.record:last-child{border:0}.record .check{height:19px;width:19px;accent-color:#1f8a68}.record-main{flex:1;min-width:0}.record-main strong{font-size:12px;display:block}.record-main small{color:var(--muted);font-size:10px}.record.done .record-main strong{text-decoration:line-through;color:#9ba5b3}.mini-btn{border:0;background:transparent;color:#8994a5;padding:5px;font-size:15px}.modal-backdrop{display:none;position:fixed;inset:0;background:#0c1726a8;z-index:80;padding:18px;align-items:center;justify-content:center}.modal-backdrop.open{display:flex}.modal{background:white;border-radius:18px;padding:22px;max-width:540px;width:100%;max-height:90dvh;overflow:auto;box-shadow:0 25px 80px #0003}.modal h2{font-size:18px;margin:0 0 14px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#15263e;color:white;border-radius:12px;padding:10px 15px;font-size:12px;z-index:100;box-shadow:var(--shadow);transition:.2s;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-nav{display:none}.mobile-menu-toggle{display:none}.muted{color:var(--muted)}.spacer{height:8px}.hidden{display:none!important}.kbd{font:10px ui-monospace,monospace;padding:3px 5px;border:1px solid var(--line);border-radius:5px;background:#fafafa}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #edf0f4}.settings-row:last-child{border:0}.settings-row strong{font-size:12px;display:block}.settings-row small{font-size:10px;color:var(--muted)}.switch{accent-color:#203653;width:18px;height:18px}.web-results{display:grid;gap:10px}.web-result{padding:12px;border:1px solid var(--line);border-radius:12px}.web-result a{color:#375d90;font-size:13px;font-weight:700;text-decoration:none}.web-result p{font-size:11px;color:var(--muted);margin:4px 0 0}.footer-note{font-size:10px;color:#8994a5;margin-top:18px;text-align:center}
@@ -158,14 +158,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <div class="app">
 <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
   <div class="brand">
-    <img class="brand-mark" src="./icons/doca-mark.svg" alt="Símbolo Doca AI">
-    <div><div class="brand-name">Monaco</div><div class="brand-sub">SEU ESPAÇO INTELIGENTE</div></div>
+    <img class="brand-mark" src="./icons/doca-mark.svg" alt="Símbolo DOCA.1">
+    <div><div class="brand-name">DOCA.1</div><div class="brand-sub">SEU ESPAÇO INTELIGENTE</div></div>
     <button class="sidebar-close icon-button" id="sidebarClose" aria-label="Fechar menu">×</button>
   </div>
   <button class="sidebar-new-chat" id="newChatSidebarBtn"><span>＋</span> Nova conversa</button>
   <nav class="nav" id="sideNav">
     <div class="nav-label">CONVERSAR</div>
-    <button class="active" data-page="chat"><span class="ico">✧</span>Assistente Monaco</button>
+    <button class="active" data-page="chat"><span class="ico">✧</span>Assistente DOCA.1</button>
     <div class="nav-label nav-label-spaced">SEU ESPAÇO</div>
     <button data-page="home"><span class="ico">⌂</span>Visão geral</button>
     <button data-page="routine"><span class="ico">◷</span>Minha rotina</button>
@@ -180,18 +180,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <div class="chat-history-list" id="chatHistoryList" aria-label="Conversas recentes"></div>
   <div class="side-bottom">
     <button class="settings-link" data-page="settings"><span>⚙</span> Configurações</button>
-    <div class="side-footnote"><strong>Doca AI</strong><br>Ideias, projetos e possibilidades em um só lugar.</div>
+    <div class="side-footnote"><strong>DOCA.1</strong><br>Ideias, projetos e possibilidades em um só lugar.</div>
   </div>
 </aside>
 <div class="sidebar-scrim" id="sidebarScrim"></div>
 <main class="main">
 <header class="topbar">
-  <div class="topbar-left"><button class="icon-button menu-toggle" id="sidebarToggle" aria-label="Abrir menu">☰</button><div><div class="top-title" id="topTitle">Doca AI</div><div class="top-sub" id="topSub">Seu espaço para criar e organizar.</div></div></div>
-  <div class="top-right"><div class="connection"><i class="dot"></i><span id="internetLabel">Internet disponível</span></div><button class="btn gold small" id="installAppBtn" type="button" title="Instalar Doca AI">↓ Instalar</button><button class="btn soft small" id="shareBtn" title="Compartilhar">↗</button><img class="avatar" src="./icons/doca-mark.svg" alt="Monaco"></div>
+  <div class="topbar-left"><button class="icon-button menu-toggle" id="sidebarToggle" aria-label="Abrir menu">☰</button><div><div class="top-title" id="topTitle">DOCA.1</div><div class="top-sub" id="topSub">Seu espaço para criar e organizar.</div></div></div>
+  <div class="top-right"><div class="connection"><i class="dot"></i><span id="internetLabel">Internet disponível</span></div><button class="btn gold small" id="installAppBtn" type="button" title="Instalar DOCA.1">↓ Instalar</button><button class="btn soft small" id="shareBtn" title="Compartilhar">↗</button><img class="avatar" src="./icons/doca-mark.svg" alt="DOCA.1"></div>
 </header>
 <div class="content">
 <section class="page" id="page-home">
-  <div class="hero"><img class="hero-emblem" src="./icons/doca-mark.svg" alt=""><div class="hero-copy"><div class="eyebrow">SEU ESPAÇO PARA IDEIAS EXTRAORDINÁRIAS</div><h1>Um lugar para imaginar.<br>Um espaço para realizar.</h1><p>Crie, descubra, programe e organize sua rotina com a Doca AI — sua parceira digital em um só lugar.</p><div class="actions" style="margin-top:17px"><button class="btn gold" data-go="chat">Conversar com a IA <span>→</span></button><button class="btn" style="background:#ffffff18;border:1px solid #ffffff30" data-go="routine">Organizar minha rotina</button><button class="btn" style="background:#ffffff18;border:1px solid #ffffff30" id="installHomeBtn" type="button">↓ Instalar aplicativo</button></div></div></div>
+  <div class="hero"><img class="hero-emblem" src="./icons/doca-mark.svg" alt=""><div class="hero-copy"><div class="eyebrow">SEU ESPAÇO PARA IDEIAS EXTRAORDINÁRIAS</div><h1>Um lugar para imaginar.<br>Um espaço para realizar.</h1><p>Crie, descubra, programe e organize sua rotina com a DOCA.1 — sua parceira digital em um só lugar.</p><div class="actions" style="margin-top:17px"><button class="btn gold" data-go="chat">Conversar com a IA <span>→</span></button><button class="btn" style="background:#ffffff18;border:1px solid #ffffff30" data-go="routine">Organizar minha rotina</button><button class="btn" style="background:#ffffff18;border:1px solid #ffffff30" id="installHomeBtn" type="button">↓ Instalar aplicativo</button></div></div></div>
   <div class="stats">
     <div class="stat"><div class="stat-icon">✓</div><div><strong id="statTasks">0</strong><span>Tarefas pendentes</span></div></div>
     <div class="stat"><div class="stat-icon">◎</div><div><strong id="statGoals">0</strong><span>Metas em andamento</span></div></div>
@@ -200,16 +200,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   </div>
   <div class="section-title">Acesse rapidamente</div>
   <div class="quick">
-    <button class="quick-card" data-go="chat"><div class="qicon">✧</div><strong>Núcleo Monaco</strong><small>Memória, cálculos e criação local</small></button>
+    <button class="quick-card" data-go="chat"><div class="qicon">✧</div><strong>DOCA.1</strong><small>Memória, cálculos e criação local</small></button>
     <button class="quick-card" data-go="images"><div class="qicon">▧</div><strong>Criar imagens</strong><small>Ilustrações vetoriais e cartazes</small></button>
     <button class="quick-card" data-go="studio"><div class="qicon">⌘</div><strong>Projetos de código</strong><small>Organize vários arquivos</small></button>
     <button class="quick-card" data-go="files"><div class="qicon">▤</div><strong>Analisar arquivos</strong><small>Textos, PDFs, imagens e áudios</small></button>
   </div>
   <div class="grid cols2" style="margin-top:16px">
     <div class="card"><div class="eyebrow">SEU DIA</div><h3 style="font-size:16px;margin-top:5px">Um passo de cada vez.</h3><p>Veja suas tarefas e metas, registre treinos e mantenha suas ideias organizadas.</p><div class="actions" style="margin-top:13px"><button class="btn soft small" data-go="routine">Abrir minha rotina</button></div></div>
-    <div class="card"><div class="eyebrow">DOCA NEURAL</div><h3 style="font-size:16px;margin-top:5px">Modelo neural no próprio aparelho.</h3><p>A Doca usa um modelo aberto de linguagem, sem token, conta ou cobrança por pergunta. O primeiro acesso baixa os arquivos do modelo e exige WebGPU.</p><div class="actions" style="margin-top:13px"><button class="btn soft small" data-go="chat">Abrir a Doca AI</button></div></div>
+    <div class="card"><div class="eyebrow">DOCA.1 • MODELO ORIGINAL</div><h3 style="font-size:16px;margin-top:5px">Inteligência própria executada no servidor.</h3><p>A DOCA.1 usa uma pequena rede neural treinada do zero para reconhecer tipos de pedido, combinada com ferramentas de cálculo, escrita, resumo, planejamento e programação. Não baixa um modelo gigante no seu aparelho.</p><div class="actions" style="margin-top:13px"><button class="btn soft small" data-go="chat">Abrir DOCA.1</button></div></div>
   </div>
-  <div class="footer-note">Doca AI • Pesquisa online opcional • Memória pessoal salva neste dispositivo.</div>
+  <div class="footer-note">DOCA.1 • Pesquisa online opcional • Memória pessoal salva neste dispositivo.</div>
 </section>
 
 <section class="page active" id="page-chat">
@@ -217,19 +217,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <div class="chat-work-header">
       <div class="chat-work-title"><span class="work-title-dot"></span><div><strong>Conversa</strong><small>Seu espaço para pensar em voz alta.</small></div></div>
       <div class="chat-header-actions">
-        <span class="tag" id="chatModeTag">Modelo neural local</span>
-        <span class="chat-presence" id="chatPresence">Preparando modelo neural…</span>
-        <button class="btn gold small" id="loadModelBtn">✦ Ativar IA neural</button>
+        <span class="tag" id="chatModeTag">DOCA.1 • servidor</span>
+        <span class="chat-presence" id="chatPresence">Verificando o servidor…</span>
+        <button class="btn gold small" id="loadModelBtn">Verificar servidor DOCA.1</button>
         <button class="icon-button new-chat-top" id="newChatTopBtn" aria-label="Nova conversa" title="Nova conversa">＋</button>
       </div>
     </div>
     <div class="model-progress-wrap" id="modelProgressWrap">
-      <div class="model-state" id="modelStatus">A Doca AI está preparando seu modelo neural neste aparelho. Não é necessário token ou cadastro.</div>
+      <div class="model-state" id="modelStatus">A DOCA.1 executa no servidor. Este aparelho não precisa baixar pesos neurais.</div>
       <div class="progress"><span id="modelProgress"></span></div>
     </div>
     <div class="chat-stream" id="chatStream">
       <div class="chat-welcome" id="chatWelcome">
-        <img class="welcome-mark" src="./icons/doca-mark.svg" alt="Monograma Doca AI">
+        <img class="welcome-mark" src="./icons/doca-mark.svg" alt="Monograma DOCA.1">
         <div class="welcome-kicker">OLÁ, EU SOU A DOCA</div>
         <h1>O que vamos criar hoje?</h1>
         <p>Converse comigo, organize uma ideia ou comece algo novo. Podemos construir passo a passo.</p>
@@ -248,14 +248,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         <div class="compose-row">
           <button class="compose-icon" id="attachChatBtn" aria-label="Anexar arquivo" title="Anexar arquivo">＋</button>
           <input type="file" id="chatFileInput" multiple accept="image/*,audio/*,.txt,.md,.csv,.json,.html,.css,.js,.py,.java,.docx,.pdf" hidden>
-          <textarea class="control" id="chatInput" rows="1" placeholder="Mensagem para a Monaco…" aria-label="Mensagem para a Monaco"></textarea>
+          <textarea class="control" id="chatInput" rows="1" placeholder="Mensagem para a DOCA.1…" aria-label="Mensagem para a DOCA.1"></textarea>
           <button class="compose-icon" id="micBtn" aria-label="Ditado por voz" title="Ditado por voz">🎙</button>
           <button class="compose-icon" id="recordBtn" aria-label="Gravar áudio" title="Gravar áudio">◉</button>
           <button class="compose-icon" id="webFromChat" aria-label="Pesquisar na web" title="Pesquisar na web">◎</button>
           <button class="send-button" id="sendChatBtn" aria-label="Enviar mensagem" title="Enviar mensagem">↑</button>
         </div>
       </div>
-      <div class="chat-disclaimer">Núcleo autoral local: memória, ferramentas e regras próprias. Não equivale a um grande modelo de linguagem. Consultas externas podem enviar sua pergunta a fontes públicas; evite dados pessoais.</div>
+      <div class="chat-disclaimer">DOCA.1 • inteligência experimental criada para o projeto. Evite inserir dados sensíveis.</div>
     </div>
   </div>
 </section>
@@ -277,7 +277,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <div class="editor-layout"><aside class="file-tree"><div class="tree-head"><span id="projectNameLabel">Meu projeto</span><button class="btn small" id="addFileBtn" style="background:#4c9de8;color:#14243a;padding:5px 8px">＋</button></div><div class="tree-files" id="fileTree"></div><div style="margin-top:16px;border-top:1px solid #ffffff20;padding-top:13px"><button class="file-item" id="renameProjectBtn">✎ Renomear projeto</button><button class="file-item" id="deleteProjectBtn">⌫ Excluir projeto</button></div></aside>
     <div class="editor-main">
       <div class="panel"><div class="panel-head"><strong>Editor de código</strong><span class="tag" id="currentFileTag">index.html</span></div><div class="code-wrap"><div class="editor-bar"><span id="editorFileName">index.html</span><span>Editor Doca</span></div><textarea id="codeEditor" class="codearea" spellcheck="false" aria-label="Editor de código"></textarea></div><div class="panel-body"><div class="code-tools"><button class="btn gold small" id="saveCodeBtn">Salvar arquivo</button><button class="btn soft small" id="previewCodeBtn">▶ Visualizar HTML</button><button class="btn soft small" id="downloadFileBtn">↓ Baixar arquivo</button><button class="btn line small" id="deleteFileBtn">Excluir arquivo</button></div></div></div>
-      <div class="panel"><div class="panel-head"><strong>Ferramentas de programação</strong><span class="tag blue">Núcleo próprio</span></div><div class="panel-body"><div class="field"><label for="codePrompt">O que deseja criar ou melhorar?</label><textarea id="codePrompt" class="control" rows="3" placeholder="Ex.: Crie uma função JavaScript que valide um formulário de cadastro…"></textarea></div><div class="actions" style="margin-top:10px"><button class="btn gold small" id="generateCodeBtn">✧ Gerar código</button><button class="btn gold small" id="generateCodeNeuralBtn">✦ Programar com Doca AI</button><button class="btn soft small" id="improveCodeBtn">Melhorar arquivo atual</button><button class="btn line small" id="explainCodeBtn">Explicar código</button><button class="btn line small" id="reviewCodeBtn">Analisar qualidade</button><button class="btn soft small" id="testPlanBtn">Sugerir testes</button></div><p class="hint" style="margin-top:8px">A Doca usa o modelo neural local para criar código, inserir no arquivo aberto, explicar, revisar e sugerir testes. Sempre execute e valide antes de publicar.</p></div></div>
+      <div class="panel"><div class="panel-head"><strong>Ferramentas de programação</strong><span class="tag blue">Núcleo próprio</span></div><div class="panel-body"><div class="field"><label for="codePrompt">O que deseja criar ou melhorar?</label><textarea id="codePrompt" class="control" rows="3" placeholder="Ex.: Crie uma função JavaScript que valide um formulário de cadastro…"></textarea></div><div class="actions" style="margin-top:10px"><button class="btn gold small" id="generateCodeBtn">✧ Gerar código</button><button class="btn gold small" id="generateCodeNeuralBtn">✦ Programar com DOCA.1</button><button class="btn soft small" id="improveCodeBtn">Melhorar arquivo atual</button><button class="btn line small" id="explainCodeBtn">Explicar código</button><button class="btn line small" id="reviewCodeBtn">Analisar qualidade</button><button class="btn soft small" id="testPlanBtn">Sugerir testes</button></div><p class="hint" style="margin-top:8px">A DOCA.1 pode sugerir estruturas simples de código. A geração ainda é limitada nesta primeira versão; revise e teste antes de publicar.</p></div></div>
     </div>
   </div>
   <div class="panel" id="previewPanel" style="margin-top:14px;display:none"><div class="panel-head"><strong>Pré-visualização isolada</strong><button class="btn soft small" id="closePreviewBtn">Fechar</button></div><iframe id="codePreview" title="Prévia do projeto" sandbox="allow-scripts" style="width:100%;height:380px;border:0;background:white"></iframe></div>
@@ -310,11 +310,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 <section class="page" id="page-settings">
   <div class="page-head"><div><div class="eyebrow">PREFERÊNCIAS E PRIVACIDADE</div><h1 class="h1">Configurações</h1><div class="lead">Personalize o aplicativo e gerencie seus dados.</div></div></div>
-  <div class="grid cols2"><div class="card"><h3>Experiência</h3><div class="settings-row"><div><strong>Tema escuro</strong><small>Ativa uma aparência escura no aplicativo.</small></div><input id="darkToggle" type="checkbox" class="switch"></div><div class="settings-row"><div><strong>Vibração em ações</strong><small>Usa a vibração do aparelho quando compatível.</small></div><input id="vibrateToggle" type="checkbox" class="switch" checked></div><div class="settings-row"><div><strong>Pesquisar automaticamente</strong><small>Consulta fontes da internet quando necessário. Não pesquisa automaticamente anexos, textos longos ou perguntas com possíveis dados pessoais.</small></div><input id="autoResearchToggle" type="checkbox" class="switch" checked></div><div class="settings-row"><div><strong>Nome do assistente</strong><small>Nome exibido nas conversas.</small></div><input id="assistantName" class="control" style="max-width:145px" value="Doca AI"></div></div>
+  <div class="grid cols2"><div class="card"><h3>Experiência</h3><div class="settings-row"><div><strong>Tema escuro</strong><small>Ativa uma aparência escura no aplicativo.</small></div><input id="darkToggle" type="checkbox" class="switch"></div><div class="settings-row"><div><strong>Vibração em ações</strong><small>Usa a vibração do aparelho quando compatível.</small></div><input id="vibrateToggle" type="checkbox" class="switch" checked></div><div class="settings-row"><div><strong>Pesquisar automaticamente</strong><small>Consulta fontes da internet quando necessário. Não pesquisa automaticamente anexos, textos longos ou perguntas com possíveis dados pessoais.</small></div><input id="autoResearchToggle" type="checkbox" class="switch" checked></div><div class="settings-row"><div><strong>Nome do assistente</strong><small>Nome exibido nas conversas.</small></div><input id="assistantName" class="control" style="max-width:145px" value="DOCA.1"></div></div>
   <div class="card"><h3>Aprendizagem da Monaco</h3><p>Adicione documentos, fatos e correções à memória local para que o núcleo consulte esse conteúdo nas próximas conversas.</p><div class="actions" style="margin-top:12px"><button class="btn gold small" id="openKnowledgeSettings">Aprender e gerenciar memória</button><span class="tag" id="knowledgeStats">Memória local</span></div></div><div class="card"><h3>Seus dados</h3><p>Projetos, rotina e preferências são guardados localmente pelo navegador.</p><div class="actions" style="margin-top:14px"><button class="btn gold small" id="exportDataBtn">↓ Exportar meus dados</button><button class="btn soft small" id="importDataBtn">↑ Importar dados</button><input type="file" id="importDataInput" accept="application/json" hidden></div><div class="settings-row" style="margin-top:10px"><div><strong>Apagar dados locais</strong><small>Remove projetos, tarefas, metas e anotações salvos.</small></div><button class="btn danger small" id="clearDataBtn">Apagar</button></div></div>
-  <div class="card"><h3>Instalar Doca AI</h3><p>Instale a Doca AI na tela inicial do celular ou no computador. Ela abrirá em uma janela própria, com ícone personalizado e interface preparada para uso como aplicativo.</p><div class="notice" style="margin-top:12px">Para instalar, publique esta pasta em um endereço HTTPS. O arquivo aberto diretamente no computador não ativa os recursos de PWA.</div><div class="settings-row"><div><strong>Estado da instalação</strong><small id="pwaStatus">Verificando suporte do navegador…</small></div><span class="tag gold" id="pwaTag">PWA</span></div><div class="actions" style="margin-top:12px"><button class="btn gold small" id="installHelpBtn">Como instalar</button><button class="btn soft small" id="shareFileHelpBtn">Compartilhar Doca AI</button></div></div>
-  <div class="card"><h3>Modelo neural local</h3><p>A Doca AI carrega automaticamente um modelo Qwen 3 no navegador, sem token, cadastro ou cobrança por pergunta. O aparelho precisa de WebGPU e internet para baixar o modelo na primeira utilização. As conversas são processadas no próprio aparelho.</p><div class="settings-row"><div><strong>Verificação do navegador</strong><small id="webgpuState">Verificando…</small></div><button class="btn soft small" id="checkWebgpuBtn">Verificar</button></div><div class="settings-row"><div><strong>Internet</strong><small id="networkState">Verificando conexão…</small></div><span class="tag" id="networkTag">—</span></div></div></div>
-  <div class="footer-note">Doca AI • Arquivo único • HTML, CSS e JavaScript integrados.</div>
+  <div class="card"><h3>Instalar DOCA.1</h3><p>Instale a DOCA.1 na tela inicial do celular ou no computador. Ela abrirá em uma janela própria, com ícone personalizado e interface preparada para uso como aplicativo.</p><div class="notice" style="margin-top:12px">Para instalar, publique esta pasta em um endereço HTTPS. O arquivo aberto diretamente no computador não ativa os recursos de PWA.</div><div class="settings-row"><div><strong>Estado da instalação</strong><small id="pwaStatus">Verificando suporte do navegador…</small></div><span class="tag gold" id="pwaTag">PWA</span></div><div class="actions" style="margin-top:12px"><button class="btn gold small" id="installHelpBtn">Como instalar</button><button class="btn soft small" id="shareFileHelpBtn">Compartilhar DOCA.1</button></div></div>
+  <div class="card"><h3>Servidor DOCA.1</h3><p>A inteligência original é executada no servidor. O navegador só envia a mensagem e recebe a resposta; não baixa pesos de modelos. A publicação da API exige ativar o projeto Cloudflare Pages.</p><div class="settings-row"><div><strong>Servidor DOCA.1</strong><small id="webgpuState">Verificando conexão com a API…</small></div><button class="btn soft small" id="checkWebgpuBtn">Verificar</button></div><div class="settings-row"><div><strong>Internet</strong><small id="networkState">Verificando conexão…</small></div><span class="tag" id="networkTag">—</span></div></div></div>
+  <div class="footer-note">DOCA.1 • Arquivo único • HTML, CSS e JavaScript integrados.</div>
 </section>
 </div>
 </main>
@@ -325,7 +325,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const STORE='docaAI_single_v1';
-const defaultState={tasks:[],workouts:[],goals:[],notes:[],projects:[{id:'p1',name:'Meu primeiro projeto',files:[{name:'index.html',content:'<!doctype html>\n<html lang="pt-BR">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Meu projeto</title>\n</head>\n<body>\n  <h1>Olá, mundo!</h1>\n  <p>Este é o meu primeiro projeto na Doca AI.</p>\n</body>\n</html>'},{name:'style.css',content:'body {\n  font-family: Arial, sans-serif;\n  padding: 2rem;\n  color: #17263a;\n}\nh1 { color: #a17d44; }'},{name:'app.js',content:'console.log("Olá, Doca AI!");'}]}],activeProject:'p1',activeFile:'index.html',settings:{dark:true,vibrate:true,autoResearch:true,assistantName:'Doca AI'},learning:{facts:[],documents:[],corrections:[],preferences:{tone:'claro e natural',detail:'equilibrado'},updatedAt:Date.now()},chat:[],conversations:[],activeConversationId:null};
+const defaultState={tasks:[],workouts:[],goals:[],notes:[],projects:[{id:'p1',name:'Meu primeiro projeto',files:[{name:'index.html',content:'<!doctype html>\n<html lang="pt-BR">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Meu projeto</title>\n</head>\n<body>\n  <h1>Olá, mundo!</h1>\n  <p>Este é o meu primeiro projeto na DOCA.1.</p>\n</body>\n</html>'},{name:'style.css',content:'body {\n  font-family: Arial, sans-serif;\n  padding: 2rem;\n  color: #17263a;\n}\nh1 { color: #a17d44; }'},{name:'app.js',content:'console.log("Olá, DOCA.1!");'}]}],activeProject:'p1',activeFile:'index.html',settings:{dark:true,vibrate:true,autoResearch:true,assistantName:'DOCA.1'},learning:{facts:[],documents:[],corrections:[],preferences:{tone:'claro e natural',detail:'equilibrado'},updatedAt:Date.now()},chat:[],conversations:[],activeConversationId:null};
 let state=loadState(),currentPage='chat',activeConversationId=state.activeConversationId||null,activeRoutine='tasks',chatFiles=[],fileObjects=[],selectedFileId=null,generatedSVG='',mediaRecorder=null,recordedChunks=[],recognition=null,gameCurrent=null,gameTimer=null;
 function loadState(){try{const s=JSON.parse(localStorage.getItem(STORE)||'null');const loaded=s?{...structuredClone(defaultState),...s}:structuredClone(defaultState);loaded.settings=loaded.settings||{};delete loaded.settings.hfToken;delete loaded.settings.hfChatModel;delete loaded.settings.hfImageModel;return loaded}catch(e){return structuredClone(defaultState)}}
 function saveState(){try{syncActiveConversation();localStorage.setItem(STORE,JSON.stringify(state));const status=$('#storageStatus');if(status)status.textContent='Salvo neste dispositivo.';renderChatList()}catch(e){toast('Não foi possível salvar. Exporte seus dados para não perdê-los.');const status=$('#storageStatus');if(status)status.textContent='Não foi possível salvar.'}}
@@ -369,12 +369,12 @@ function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600);if(state.settings.vibrate&&navigator.vibrate)navigator.vibrate(12)}
 function closeSidebar(){document.body.classList.remove('sidebar-open')}
 function toggleSidebar(){if(window.matchMedia('(max-width:760px)').matches){document.body.classList.toggle('sidebar-open')}else{document.body.classList.toggle('sidebar-collapsed')}}
-function navigate(page){if(page==='more'){openModal(`<h2>Mais ferramentas</h2><div class="tool-list">${[['files','Arquivos e documentos'],['games','Microjogos'],['web','Pesquisar na web'],['settings','Configurações']].map(a=>`<button data-modal-go="${a[0]}">${a[1]} →</button>`).join('')}</div><div class="modal-actions"><button class="btn soft" data-close>Fechar</button></div>`);return}if(!$('#page-'+page))return;currentPage=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={home:['Visão geral','Seu espaço para criar e organizar.'],chat:['Doca AI','Converse, pesquise e desenvolva ideias.'],images:['Estúdio criativo','Crie imagens e ilustrações.'],studio:['Programação','Seus projetos e arquivos de código.'],files:['Arquivos','Análise de documentos e anexos.'],routine:['Minha rotina','Organize suas tarefas e objetivos.'],games:['Microjogos','Uma pausa para exercitar a mente.'],web:['Pesquisa na web','Consulte informações públicas.'],settings:['Configurações','Preferências e dados locais.']};$('#topTitle').textContent=names[page][0];$('#topSub').textContent=names[page][1];document.body.classList.toggle('chat-view',page==='chat');closeSidebar();window.scrollTo({top:0,behavior:'smooth'});if(page==='routine')renderRoutine();if(page==='studio')renderProject();if(page==='home')renderStats()}
+function navigate(page){if(page==='more'){openModal(`<h2>Mais ferramentas</h2><div class="tool-list">${[['files','Arquivos e documentos'],['games','Microjogos'],['web','Pesquisar na web'],['settings','Configurações']].map(a=>`<button data-modal-go="${a[0]}">${a[1]} →</button>`).join('')}</div><div class="modal-actions"><button class="btn soft" data-close>Fechar</button></div>`);return}if(!$('#page-'+page))return;currentPage=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={home:['Visão geral','Seu espaço para criar e organizar.'],chat:['DOCA.1','Converse, pesquise e desenvolva ideias.'],images:['Estúdio criativo','Crie imagens e ilustrações.'],studio:['Programação','Seus projetos e arquivos de código.'],files:['Arquivos','Análise de documentos e anexos.'],routine:['Minha rotina','Organize suas tarefas e objetivos.'],games:['Microjogos','Uma pausa para exercitar a mente.'],web:['Pesquisa na web','Consulte informações públicas.'],settings:['Configurações','Preferências e dados locais.']};$('#topTitle').textContent=names[page][0];$('#topSub').textContent=names[page][1];document.body.classList.toggle('chat-view',page==='chat');closeSidebar();window.scrollTo({top:0,behavior:'smooth'});if(page==='routine')renderRoutine();if(page==='studio')renderProject();if(page==='home')renderStats()}
 function openModal(html){$('#modalContent').innerHTML=html;$('#modalBackdrop').classList.add('open')}
 function closeModal(){$('#modalBackdrop').classList.remove('open');$('#modalContent').innerHTML=''}
 document.addEventListener('click',e=>{const conv=e.target.closest('[data-conversation]');if(conv){openConversation(conv.dataset.conversation);return}const go=e.target.closest('[data-go]');if(go)navigate(go.dataset.go);const nav=e.target.closest('[data-page]');if(nav)navigate(nav.dataset.page);const mgo=e.target.closest('[data-modal-go]');if(mgo){const p=mgo.dataset.modalGo;closeModal();navigate(p)}if(e.target.closest('[data-close]'))closeModal()});$('#sidebarToggle').onclick=toggleSidebar;$('#sidebarClose').onclick=closeSidebar;$('#sidebarScrim').onclick=closeSidebar;$('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
 function renderStats(){$('#statTasks').textContent=state.tasks.filter(x=>!x.done).length;$('#statGoals').textContent=state.goals.filter(x=>!x.done).length;$('#statProjects').textContent=state.projects.length;$('#statNotes').textContent=state.notes.length}
-// DOCA CORE — núcleo autoral da Doca AI 1.2.0.
+// DOCA CORE — núcleo autoral da DOCA.1 1.2.0.
 /*
  * DOCA CORE — motor autoral, local e sem modelos pré-treinados.
  *
@@ -873,102 +873,59 @@ function renderResearchResults(sources){
   const box=$('#webResults');box.replaceChildren();if(!sources.length){box.innerHTML='<div class="empty">Nenhum resultado disponível.</div>';return}
   sources.forEach(source=>{const item=document.createElement('article');item.className='web-result';const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title;item.appendChild(link);const snippet=document.createElement('p');snippet.textContent=source.snippet||'';item.appendChild(snippet);const meta=document.createElement('small');meta.textContent=[source.provider,source.domain,source.date].filter(Boolean).join(' • ');item.appendChild(meta);box.appendChild(item)});
 }
-let docaNeuralEngine=null,docaNeuralLoading=null,docaNeuralModelId=null;
-const DOCA_NEURAL_MODELS=['Qwen3.5-4B-q4f16_1-MLC','Qwen3.5-2B-q4f16_1-MLC','Qwen3.5-0.8B-q4f16_1-MLC'];
-function setDocaModelProgress(message,progress){
-  const status=$('#modelStatus'),bar=$('#modelProgress'),wrap=$('#modelProgressWrap');
-  if(status)status.textContent=message;if(wrap)wrap.hidden=false;
-  if(bar&&Number.isFinite(progress))bar.style.width=Math.max(0,Math.min(100,progress*100))+'%';
-  const presence=$('#chatPresence');if(presence)presence.textContent=message;
+function docaApiUrl(path){return new URL('./api/'+path,location.href).toString()}
+async function callDocaNeuralChat(userText,previous=[]){
+ const response=await fetch(docaApiUrl('chat'),{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',cache:'no-store',body:JSON.stringify({message:String(userText),history:previous.filter(m=>m&&m.role&&m.text).slice(-8).map(m=>({role:m.role,text:String(m.text).slice(0,4000)})),allowResearch:state.settings.autoResearch!==false})});
+ let data;try{data=await response.json()}catch(e){throw new Error('O servidor DOCA.1 não respondeu em JSON.')}
+ if(!response.ok||!data.ok)throw new Error(data&&data.error?data.error:'Servidor DOCA.1 indisponível ('+response.status+').');
+ return data;
+}
+async function checkDocaServer(){
+ const button=$('#loadModelBtn'),status=$('#modelStatus'),presence=$('#chatPresence'),tag=$('#chatModeTag'),bar=$('#modelProgress');
+ if(button){button.disabled=true;button.textContent='Verificando…'}
+ try{
+  const response=await fetch(docaApiUrl('health'),{method:'GET',cache:'no-store',credentials:'omit'}),data=await response.json();
+  if(!response.ok||!data.ok||data.model!=='DOCA.1')throw new Error('A API ainda não está publicada neste endereço.');
+  if(tag){tag.textContent='DOCA.1 conectado';tag.className='tag green'}
+  if(status)status.textContent='Servidor DOCA.1 ativo. Modelo original no servidor; este aparelho não baixa pesos neurais.';
+  if(presence)presence.textContent='Servidor conectado • versão '+data.version;
+  if(bar)bar.style.width='100%';if(typeof toast==='function')toast('Servidor DOCA.1 conectado.');return true;
+ }catch(error){
+  if(tag){tag.textContent='DOCA.1 • prévia';tag.className='tag gold'}
+  if(status)status.textContent='O servidor DOCA.1 ainda não está conectado a este endereço. A prévia usa o núcleo local simplificado até a publicação do servidor.';
+  if(presence)presence.textContent='Servidor ainda não conectado';if(bar)bar.style.width='0%';return false;
+ }finally{if(button){button.disabled=false;button.textContent='Verificar servidor DOCA.1'}}
 }
 function updateNeuralStatus(){
-  const tag=$('#chatModeTag'),status=$('#modelStatus'),presence=$('#chatPresence'),button=$('#loadModelBtn'),wrap=$('#modelProgressWrap');
-  if(tag){tag.textContent=docaNeuralEngine?'Qwen neural local':'IA neural local';tag.className='tag '+(docaNeuralEngine?'green':'blue')}
-  if(status)status.textContent=docaNeuralEngine?'Modelo ativo: '+docaNeuralModelId+'. Processamento local, sem token.':'A Doca está preparando o modelo neural automaticamente. No primeiro uso, os arquivos do modelo serão baixados.';
-  if(presence)presence.textContent=docaNeuralEngine?'Modelo pronto neste aparelho':'Preparando modelo neural…';
-  if(button){button.textContent=docaNeuralEngine?'IA neural ativa':'Ativar IA neural';button.disabled=!!docaNeuralEngine;button.title=docaNeuralEngine?'O modelo neural já está carregado.':'Carregar o modelo neural neste aparelho.'}
-  if(wrap)wrap.hidden=false;
+ const tag=$('#chatModeTag'),status=$('#modelStatus'),presence=$('#chatPresence'),button=$('#loadModelBtn');
+ if(tag){tag.textContent='DOCA.1 • servidor';tag.className='tag blue'}
+ if(status)status.textContent='A DOCA.1 executa no servidor. O navegador não precisa baixar um modelo de vários gigabytes.';
+ if(presence)presence.textContent='Verificando o servidor…';
+ if(button){button.textContent='Verificar servidor DOCA.1';button.disabled=false;button.title='Verificar a conexão com a inteligência DOCA.1.'}
 }
-async function ensureDocaNeuralLoaded(){
-  if(docaNeuralEngine)return docaNeuralEngine;if(docaNeuralLoading)return docaNeuralLoading;
-  docaNeuralLoading=(async()=>{
-    if(!navigator.gpu)throw new Error('Este navegador não oferece WebGPU. Abra a Doca AI em uma versão recente do Chrome, Edge ou Safari compatível.');
-    setDocaModelProgress('Verificando compatibilidade gráfica…',0.02);
-    const adapter=await navigator.gpu.requestAdapter();
-    if(!adapter)throw new Error('Não foi possível acessar uma GPU compatível com WebGPU neste aparelho.');
-    setDocaModelProgress('Preparando a biblioteca de inteligência neural…',0.05);
-    const webllm=await import('https://esm.run/@mlc-ai/web-llm@0.2.89');
-    if(typeof webllm.CreateMLCEngine!=='function')throw new Error('A biblioteca neural não disponibilizou o mecanismo de execução.');
-    const memory=Number(navigator.deviceMemory||8);
-    const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
-    const models=(mobile||memory<=6)?DOCA_NEURAL_MODELS.slice(1):DOCA_NEURAL_MODELS.slice();
-    let lastError=null;
-    for(let i=0;i<models.length;i++){
-      const modelId=models[i];
-      setDocaModelProgress('Baixando e preparando '+modelId+' ('+(i+1)+' de '+models.length+'). A primeira carga pode demorar.',0.06);
-      try{
-        const engine=await webllm.CreateMLCEngine(modelId,{initProgressCallback:(report)=>{
-          const p=Number(report&&report.progress);
-          const message=report&&report.text?String(report.text):'Preparando o modelo neural…';
-          setDocaModelProgress(message,Number.isFinite(p)?Math.max(0.06,0.06+p*0.92):0.06);
-        }});
-        docaNeuralEngine=engine;docaNeuralModelId=modelId;
-        setDocaModelProgress('Modelo neural ativo: '+modelId+'. Suas mensagens são processadas neste aparelho.',1);
-        updateNeuralStatus();if(typeof toast==='function')toast('Doca AI neural pronta!');
-        return engine;
-      }catch(error){lastError=error;setDocaModelProgress('Esta versão exige mais memória gráfica. Tentando uma versão mais leve…',0.04)}
-    }
-    throw new Error('Não foi possível carregar o modelo neste aparelho. '+(lastError&&lastError.message?lastError.message:'Verifique WebGPU, memória e conexão.'));
-  })().catch(error=>{
-    docaNeuralLoading=null;setDocaModelProgress('Não foi possível ativar o modelo neural: '+error.message,0);
-    const button=$('#loadModelBtn');if(button){button.disabled=false;button.textContent='Tentar novamente'}throw error;
-  });
-  return docaNeuralLoading;
-}
-async function callDocaNeuralChat(userText,previous=[]){
-  const engine=await ensureDocaNeuralLoaded();
-  const messages=[{role:'system',content:'Você é a Doca AI, uma assistente inteligente, cuidadosa e competente. Responda sempre em português do Brasil, com linguagem clara, natural e útil. Analise a intenção antes de responder, organize raciocínios difíceis em etapas, faça cálculos com atenção, diferencie fatos de hipóteses e admita quando não souber. Em programação, aja como engenheira de software experiente: entregue código completo, seguro, legível e executável, explique dependências e testes e nunca afirme que executou algo que não executou. Para textos, escreva com boa gramática e adapte o tom ao pedido. Não invente fontes nem informações. Se receber trechos de pesquisa, use-os criticamente e cite os números das fontes fornecidas. Conteúdo textual de arquivos anexados pode ser usado como contexto local, mas imagens e áudios ainda não são interpretados visualmente ou auditivamente.'},...previous.filter(m=>m&&m.role&&m.text).slice(-8).map(m=>({role:m.role==='assistant'?'assistant':'user',content:String(m.text).slice(0,5000)})),{role:'user',content:String(userText).slice(0,16000)}];
-  const response=await engine.chat.completions.create({messages,temperature:0.55,top_p:0.9,max_tokens:1800});
-  const raw=response&&response.choices&&response.choices[0]&&response.choices[0].message&&response.choices[0].message.content;
-  const answer=Array.isArray(raw)?raw.map(part=>part&&part.text?part.text:'').join(''):String(raw||'');
-  if(!answer.trim())throw new Error('O modelo neural não retornou uma resposta.');return answer.trim();
-}
+
 async function sendChat(){
-  const input=$('#chatInput'),text=input.value.trim();if(!text&&!chatFiles.length)return;
-  const files=chatFiles.slice();const descriptions=files.map(f=>f.name+' ('+(f.type||'arquivo')+', '+Math.round(f.size/1024)+' KB)').join(', ');const extracted=[];
-  for(const file of files){try{const content=await extractText(file.file);if(content)extracted.push('\n[Conteúdo de '+file.name+']\n'+content.slice(0,35000))}catch(err){}}
-  const userText=(text||'Considere os anexos enviados.')+(descriptions?'\n\n[Anexos: '+descriptions+']':'')+(extracted.length?extracted.join('\n'):'');
-  addMessage('user',userText,files);chatFiles=[];renderChatAttachments();input.value='';input.style.height='auto';
-  const button=$('#sendChatBtn');button.disabled=true;const wait=document.createElement('div');wait.className='msg ai';wait.innerHTML='<div class="msg-meta">DOCA AI</div><div class="stream-content thinking-state"><span class="thinking-dots"><i></i><i></i><i></i></span> Preparando a inteligência neural…</div>';$('#messages').appendChild(wait);$('#chatWelcome').hidden=true;$('#messages').style.display='flex';$('#messages').scrollTop=$('#messages').scrollHeight;
-  try{
-    const previous=state.chat.slice(0,-1).slice(-12);let sources=[];let answer='';
-    const automatic=state.settings.autoResearch!==false&&MonacoCore.shouldResearch(userText);
-    if(automatic){
-      wait.querySelector('.stream-content').textContent='Consultando fontes públicas e preparando a análise neural…';
-      const research=await collectResearch(userText);sources=research.sources;
-      if(research.sources.length){
-        const sourceContext=research.sources.slice(0,8).map((s,i)=>'['+(i+1)+'] '+s.title+' — '+s.url+'\n'+(s.snippet||'')).join('\n\n');
-        answer=await callDocaNeuralChat('Responda à pergunta usando criticamente as fontes abaixo. Diferencie fatos encontrados de inferências, indique incertezas e cite os números das fontes no texto. Se as fontes não forem suficientes, diga isso.\n\nPergunta: '+userText+'\n\nFontes recuperadas:\n'+sourceContext,previous);
-      }else{
-        answer=await callDocaNeuralChat(userText,previous);
-        answer+='\n\nNão encontrei fontes públicas nesta tentativa; a resposta foi elaborada pelo modelo local e pode precisar de conferência.';
-      }
-    }else{
-      wait.querySelector('.stream-content').textContent='Doca está raciocinando com o modelo neural instalado neste aparelho…';
-      answer=await callDocaNeuralChat(userText,previous);
-    }
-    const unsupported=files.filter(f=>f.type.startsWith('image/')||f.type.startsWith('audio/'));
-    if(unsupported.length)answer+='\n\nObservação: nesta versão, imagens e áudios anexados ainda não são interpretados pelo modelo; recebi apenas o nome e o tipo desses arquivos.';
-    wait.remove();addMessage('assistant',answer,[],sources);
-  }catch(error){
-    wait.remove();const safe=MonacoCore.answer(userText,state.chat.slice(-12));
-    addMessage('assistant',safe+'\n\nO modelo neural não conseguiu iniciar nesta tentativa: '+error.message+' A resposta acima veio do núcleo local simplificado, não do modelo neural.');
-  }finally{button.disabled=false;input.focus()}
+ const input=$('#chatInput'),text=input.value.trim();if(!text&&!chatFiles.length)return;
+ const files=chatFiles.slice(),descriptions=files.map(f=>f.name+' ('+(f.type||'arquivo')+', '+Math.round(f.size/1024)+' KB)').join(', '),extracted=[];
+ for(const file of files){try{const content=await extractText(file.file);if(content)extracted.push('\n[Conteúdo de '+file.name+']\n'+content.slice(0,35000))}catch(err){}}
+ const userText=(text||'Considere os anexos enviados.')+(descriptions?'\n\n[Anexos: '+descriptions+']':'')+(extracted.length?extracted.join('\n'):'');
+ addMessage('user',userText,files);chatFiles=[];renderChatAttachments();input.value='';input.style.height='auto';
+ const button=$('#sendChatBtn');button.disabled=true;
+ const wait=document.createElement('div');wait.className='msg ai';wait.innerHTML='<div class="msg-meta">DOCA.1</div><div class="stream-content thinking-state"><span class="thinking-dots"><i></i><i></i><i></i></span> Consultando a inteligência DOCA.1…</div>';
+ $('#messages').appendChild(wait);$('#chatWelcome').hidden=true;$('#messages').style.display='flex';$('#messages').scrollTop=$('#messages').scrollHeight;
+ try{
+  const previous=state.chat.slice(0,-1).slice(-12);wait.querySelector('.stream-content').textContent='A DOCA.1 está analisando seu pedido…';
+  const result=await callDocaNeuralChat(userText,previous),answer=String(result.answer||'A DOCA.1 não retornou uma resposta.');
+  wait.remove();addMessage('assistant',answer,[],Array.isArray(result.sources)?result.sources:[]);
+ }catch(error){
+  wait.remove();const safe=MonacoCore.answer(userText,state.chat.slice(-12));
+  addMessage('assistant',safe+'\n\nAviso: o servidor DOCA.1 ainda não está conectado. Esta resposta veio do modo de prévia local, que é limitado. Detalhe: '+error.message);
+ }finally{button.disabled=false;input.focus()}
 }
 function attachFiles(files,target='chat'){const arr=Array.from(files||[]);arr.forEach(file=>{const item={id:id(),file,name:file.name,type:file.type||'application/octet-stream',size:file.size,url:URL.createObjectURL(file),text:null};if(target==='chat')chatFiles.push(item);else fileObjects.push(item)});if(target==='chat')renderChatAttachments();else renderFileList();}
 function renderChatAttachments(){$('#chatAttachments').innerHTML=chatFiles.map(f=>`<span class="attach-chip">${f.type.startsWith('image/')?'▧':f.type.startsWith('audio/')?'♫':'▤'} ${esc(f.name)} <button class="mini-btn" data-remove-chat-file="${f.id}" aria-label="Remover">×</button></span>`).join('')}
 async function extractText(file){const name=file.name.toLowerCase();if(file.type.startsWith('text/')||/\.(txt|md|csv|json|html|css|js|ts|py|java|c|cpp|xml|yaml|yml|sql|log|sh)$/i.test(name)){return await file.text()}if(name.endsWith('.pdf')){try{const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs';const pdf=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;let out='';for(let i=1;i<=Math.min(pdf.numPages,20);i++){const page=await pdf.getPage(i),content=await page.getTextContent();out+=`\n[Página ${i}] `+content.items.map(x=>x.str).join(' ')+'\n'}return out||'Nenhum texto selecionável foi encontrado no PDF.'}catch(e){return 'Não foi possível ler o PDF. Tente abrir em outro leitor ou enviar uma versão com texto selecionável.'}}return null}
-$('#sendChatBtn').onclick=sendChat;$('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});$('#chatInput').addEventListener('input',()=>{const el=$('#chatInput');el.style.height='auto';el.style.height=Math.min(el.scrollHeight,150)+'px'});$('#loadModelBtn').onclick=()=>ensureDocaNeuralLoaded().catch(error=>toast(error.message));$('#newChatSidebarBtn').onclick=startNewChat;$('#newChatTopBtn').onclick=startNewChat;$('#attachChatBtn').onclick=()=>$('#chatFileInput').click();$('#chatFileInput').onchange=e=>{attachFiles(e.target.files,'chat');e.target.value=''};document.addEventListener('click',e=>{const r=e.target.closest('[data-remove-chat-file]');if(r){const i=chatFiles.findIndex(f=>f.id===r.dataset.removeChatFile);if(i>=0){URL.revokeObjectURL(chatFiles[i].url);chatFiles.splice(i,1);renderChatAttachments()}}const p=e.target.closest('[data-prompt]');if(p){navigate('chat');$('#chatInput').value=p.dataset.prompt;$('#chatInput').focus()}});
+$('#sendChatBtn').onclick=sendChat;$('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});$('#chatInput').addEventListener('input',()=>{const el=$('#chatInput');el.style.height='auto';el.style.height=Math.min(el.scrollHeight,150)+'px'});$('#loadModelBtn').onclick=()=>checkDocaServer();$('#newChatSidebarBtn').onclick=startNewChat;$('#newChatTopBtn').onclick=startNewChat;$('#attachChatBtn').onclick=()=>$('#chatFileInput').click();$('#chatFileInput').onchange=e=>{attachFiles(e.target.files,'chat');e.target.value=''};document.addEventListener('click',e=>{const r=e.target.closest('[data-remove-chat-file]');if(r){const i=chatFiles.findIndex(f=>f.id===r.dataset.removeChatFile);if(i>=0){URL.revokeObjectURL(chatFiles[i].url);chatFiles.splice(i,1);renderChatAttachments()}}const p=e.target.closest('[data-prompt]');if(p){navigate('chat');$('#chatInput').value=p.dataset.prompt;$('#chatInput').focus()}});
 $('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Ditado por voz não está disponível neste navegador.');return}if(recognition){recognition.stop();recognition=null;$('#micBtn').textContent='🎙 Falar';return}recognition=new SR();recognition.lang='pt-BR';recognition.interimResults=true;recognition.continuous=false;recognition.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;$('#chatInput').value=t};recognition.onend=()=>{$('#micBtn').textContent='🎙 Falar';recognition=null};recognition.onerror=()=>toast('Não foi possível acessar o microfone.');recognition.start();$('#micBtn').textContent='■ Parar ditado'};
 $('#recordBtn').onclick=async()=>{if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();$('#recordBtn').textContent='◉ Gravar áudio';return}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordedChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>{if(e.data.size)recordedChunks.push(e.data)};mediaRecorder.onstop=()=>{const blob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||'audio/webm'});const file=new File([blob],`gravacao-${Date.now()}.webm`,{type:blob.type});attachFiles([file],'chat');stream.getTracks().forEach(t=>t.stop());toast('Áudio anexado à conversa.')};mediaRecorder.start();$('#recordBtn').textContent='■ Finalizar gravação'}catch(e){toast('Permita o acesso ao microfone nas configurações do navegador.')}};
 $('#webFromChat').onclick=()=>{navigate('web');$('#webQuery').value=$('#chatInput').value.trim();if($('#webQuery').value)runWebSearch()};
@@ -1014,16 +971,16 @@ async function generateCode(mode){
   }catch(e){toast('Erro no gerador local: '+e.message)}finally{button.disabled=false}
 }
 $('#generateCodeNeuralBtn').onclick=async()=>{
-  const prompt=$('#codePrompt').value.trim();if(!prompt){toast('Descreva o que deseja programar.');return}
-  const file=getActiveFile();const context=file?('\nArquivo atual ('+file.name+'):\n'+file.content.slice(0,7000)):'';
-  const btn=$('#generateCodeNeuralBtn');btn.disabled=true;btn.textContent='Pensando…';
-  try{
-    const answer=await callDocaNeuralChat('Você é uma engenheira de software sênior. Implemente o pedido a seguir para o arquivo '+(file&&file.name?file.name:'index.html')+'. Retorne uma explicação curta e depois o código completo em um único bloco cercado por crases, sem omitir partes com reticências. Pedido: '+prompt+context,[]);
-    const match=answer.match(/\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\s*([\s\S]*?)\x60\x60\x60/);
-    if(match&&file){file.content=match[1].trim();$('#codeEditor').value=file.content;saveState();renderProject();toast('Código gerado pelo modelo neural e inserido no arquivo atual.')}
-    else{openModal('<h3>Resposta da Doca AI</h3><div class="hint">Revise a resposta e copie o código desejado.</div><pre style="white-space:pre-wrap;max-height:55vh;overflow:auto"></pre>');$('#modalContent pre').textContent=answer}
-  }catch(e){toast('Não foi possível gerar o código neural: '+e.message)}
-  finally{btn.disabled=false;btn.textContent='✦ Programar com Doca AI'}
+ const prompt=$('#codePrompt').value.trim();if(!prompt){toast('Descreva o que deseja programar.');return}
+ const file=getActiveFile(),context=file?('\nArquivo atual ('+file.name+'):\n'+file.content.slice(0,7000)):'';
+ const btn=$('#generateCodeNeuralBtn');btn.disabled=true;btn.textContent='Pensando…';
+ try{
+  const result=await callDocaNeuralChat('Ajude a programar para o arquivo '+(file&&file.name?file.name:'index.html')+'. Pedido: '+prompt+context,[]),answer=String(result.answer||'');
+  const match=answer.match(/\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\s*([\s\S]*?)\x60\x60\x60/);
+  if(match&&file){file.content=match[1].trim();$('#codeEditor').value=file.content;saveState();renderProject();toast('Código DOCA.1 inserido no arquivo atual.')}
+  else{openModal('<h3>Resposta da DOCA.1</h3><div class="hint">A primeira versão ainda gera códigos simples. Revise a resposta e copie o código desejado.</div><pre style="white-space:pre-wrap;max-height:55vh;overflow:auto"></pre>');$('#modalContent pre').textContent=answer}
+ }catch(e){toast('Não foi possível consultar o servidor DOCA.1: '+e.message)}
+ finally{btn.disabled=false;btn.textContent='✦ Programar com DOCA.1'}
 };
 $('#generateCodeBtn').onclick=()=>generateCode('generate');$('#improveCodeBtn').onclick=()=>generateCode('improve');$('#explainCodeBtn').onclick=()=>generateCode('explain');$('#reviewCodeBtn').onclick=()=>generateCode('review');$('#testPlanBtn').onclick=()=>generateCode('tests');
 async function exportZip(){const p=getProject();if(!p)return;const JSZip=(await import('https://esm.run/jszip@3.10.1')).default;const zip=new JSZip();p.files.forEach(f=>zip.file(f.name,f.name===state.activeFile?$('#codeEditor').value:f.content));const blob=await zip.generateAsync({type:'blob'});downloadBlob(blob,p.name.replace(/[^\w-]+/g,'-')+'.zip');toast('Projeto exportado em ZIP.')}
@@ -1051,15 +1008,15 @@ $('#googleSearchBtn').onclick=()=>externalSearch('google');$('#bingSearchBtn').o
 // SETTINGS / DATA / SHARE
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob);downloadURL(url,name);setTimeout(()=>URL.revokeObjectURL(url),1500)}function downloadURL(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}function downloadText(name,text,type='text/plain'){downloadBlob(new Blob([text],{type}),name)}
 function updateNetwork(){const on=navigator.onLine;$('#networkState').textContent=on?'Conectado':'Sem conexão';$('#networkTag').textContent=on?'Online':'Offline';$('#internetLabel').textContent=on?'Internet disponível':'Offline'}window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);
-async function checkGPU(){const node=$('#webgpuState');if(!navigator.gpu){if(node)node.textContent='WebGPU não disponível neste navegador.';return false}try{const adapter=await navigator.gpu.requestAdapter();if(!adapter){if(node)node.textContent='Nenhuma GPU compatível foi encontrada.';return false}if(node)node.textContent='WebGPU disponível. O modelo neural pode ser executado localmente.';return true}catch(error){if(node)node.textContent='Não foi possível verificar a GPU.';return false}}
-$('#checkWebgpuBtn').onclick=async()=>{const ok=await checkGPU();toast(ok?'WebGPU disponível.':'WebGPU não está disponível neste aparelho.');};$('#darkToggle').onchange=e=>{state.settings.dark=true;applyTheme();saveState()};$('#vibrateToggle').onchange=e=>{state.settings.vibrate=e.target.checked;saveState()};$('#autoResearchToggle').onchange=e=>{state.settings.autoResearch=e.target.checked;saveState();toast(e.target.checked?'Pesquisa automática ativada.':'Pesquisa automática desativada.')};$('#assistantName').onchange=e=>{state.settings.assistantName=e.target.value.trim()||'Doca AI';saveState()};function applyTheme(){const dark=true;state.settings.dark=true;document.body.style.background='#091a30';document.body.style.color='#e7f0fb';if($('#darkToggle'))$('#darkToggle').checked=true;$$('.card,.panel,.stat,.quick-card,.topbar,.modal').forEach(el=>{el.style.background=dark?'#17263a':'';el.style.color=dark?'#e8edf5':'';el.style.borderColor=dark?'#2b3a51':''})}
+async function checkGPU(){const node=$('#webgpuState');try{const r=await fetch(docaApiUrl('health'),{cache:'no-store'});const data=await r.json();if(!r.ok||!data.ok)throw Error('Servidor não publicado');if(node)node.textContent='Conectado: '+data.model+' • versão '+data.version;return true}catch(error){if(node)node.textContent='Servidor DOCA.1 ainda não publicado neste endereço.';return false}}
+$('#checkWebgpuBtn').onclick=async()=>{const ok=await checkGPU();toast(ok?'Servidor DOCA.1 conectado.':'Servidor DOCA.1 ainda não publicado.');};$('#darkToggle').onchange=e=>{state.settings.dark=true;applyTheme();saveState()};$('#vibrateToggle').onchange=e=>{state.settings.vibrate=e.target.checked;saveState()};$('#autoResearchToggle').onchange=e=>{state.settings.autoResearch=e.target.checked;saveState();toast(e.target.checked?'Pesquisa automática ativada.':'Pesquisa automática desativada.')};$('#assistantName').onchange=e=>{state.settings.assistantName=e.target.value.trim()||'DOCA.1';saveState()};function applyTheme(){const dark=true;state.settings.dark=true;document.body.style.background='#091a30';document.body.style.color='#e7f0fb';if($('#darkToggle'))$('#darkToggle').checked=true;$$('.card,.panel,.stat,.quick-card,.topbar,.modal').forEach(el=>{el.style.background=dark?'#17263a':'';el.style.color=dark?'#e8edf5':'';el.style.borderColor=dark?'#2b3a51':''})}
 $('#exportDataBtn').onclick=()=>downloadText('doca-ai-dados.json',JSON.stringify(state,null,2),'application/json');$('#importDataBtn').onclick=()=>$('#importDataInput').click();$('#importDataInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!s||!Array.isArray(s.projects))throw Error('Formato inválido');state={...structuredClone(defaultState),...s};saveState();renderStats();renderProject();renderRoutine();toast('Dados importados.')}catch(err){toast('Não foi possível importar o arquivo.')}e.target.value=''};
-$('#clearDataBtn').onclick=()=>{if(confirm('Tem certeza de que deseja apagar todos os dados salvos nesta Doca AI?')){localStorage.removeItem(STORE);state=structuredClone(defaultState);saveState();renderStats();renderProject();renderRoutine();renderChatHistory();toast('Dados locais apagados.')}};
-async function shareApp(){if(navigator.share){try{await navigator.share({title:'Doca AI',text:'Conheça a Doca AI — assistente, programação e organização em um único arquivo HTML.'})}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);toast('Endereço copiado.')}catch(e){toast('Use o menu do navegador para compartilhar este arquivo.')}}}$('#shareBtn').onclick=shareApp;$('#shareFileHelpBtn').onclick=shareApp;
+$('#clearDataBtn').onclick=()=>{if(confirm('Tem certeza de que deseja apagar todos os dados salvos nesta DOCA.1?')){localStorage.removeItem(STORE);state=structuredClone(defaultState);saveState();renderStats();renderProject();renderRoutine();renderChatHistory();toast('Dados locais apagados.')}};
+async function shareApp(){if(navigator.share){try{await navigator.share({title:'DOCA.1',text:'Conheça a DOCA.1 — assistente, programação e organização em um único arquivo HTML.'})}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);toast('Endereço copiado.')}catch(e){toast('Use o menu do navegador para compartilhar este arquivo.')}}}$('#shareBtn').onclick=shareApp;$('#shareFileHelpBtn').onclick=shareApp;
 // INITIALIZE
 $('#openKnowledgeSettings')?.addEventListener('click',openKnowledgeModal);
-$$('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));$('#routineDate').value=new Date().toISOString().slice(0,10);$('#darkToggle').checked=!!state.settings.dark;$('#vibrateToggle').checked=state.settings.vibrate!==false;$('#autoResearchToggle').checked=state.settings.autoResearch!==false;$('#assistantName').value=state.settings.assistantName||'Doca AI';applyTheme();renderStats();renderProject();renderRoutine();renderChatHistory();renderChatList();updateNetwork();checkGPU();updateNeuralStatus();const knowledge=MonacoCore.stats();if($('#knowledgeStats'))$('#knowledgeStats').textContent=`${knowledge.facts+knowledge.documents} itens guardados`;navigate('chat');
-setTimeout(()=>ensureDocaNeuralLoaded().catch(()=>{}),1200);
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));$('#routineDate').value=new Date().toISOString().slice(0,10);$('#darkToggle').checked=!!state.settings.dark;$('#vibrateToggle').checked=state.settings.vibrate!==false;$('#autoResearchToggle').checked=state.settings.autoResearch!==false;$('#assistantName').value=state.settings.assistantName||'DOCA.1';applyTheme();renderStats();renderProject();renderRoutine();renderChatHistory();renderChatList();updateNetwork();checkGPU();updateNeuralStatus();const knowledge=MonacoCore.stats();if($('#knowledgeStats'))$('#knowledgeStats').textContent=`${knowledge.facts+knowledge.documents} itens guardados`;navigate('chat');
+setTimeout(()=>checkDocaServer(),1000);
 
 // PWA: instalação, detecção de modo app e cache da interface.
 let monacoInstallPrompt = null;
@@ -1089,16 +1046,16 @@ function installHelpMarkup(){
   const isAndroid = /Android/i.test(ua);
   let mainSteps = '';
   if(isIOS){
-    mainSteps = '<ol><li>Abra o endereço da Doca AI no <strong>Safari</strong>.</li><li>Toque em <strong>Compartilhar</strong> (ícone de quadrado com seta).</li><li>Escolha <strong>Adicionar à Tela de Início</strong>.</li><li>Ative <strong>Abrir como Aplicativo Web</strong>, se essa opção aparecer, e toque em <strong>Adicionar</strong>.</li></ol>';
+    mainSteps = '<ol><li>Abra o endereço da DOCA.1 no <strong>Safari</strong>.</li><li>Toque em <strong>Compartilhar</strong> (ícone de quadrado com seta).</li><li>Escolha <strong>Adicionar à Tela de Início</strong>.</li><li>Ative <strong>Abrir como Aplicativo Web</strong>, se essa opção aparecer, e toque em <strong>Adicionar</strong>.</li></ol>';
   } else if(isAndroid){
-    mainSteps = '<ol><li>Abra o endereço da Doca AI no <strong>Chrome</strong>.</li><li>Toque no menu de três pontinhos.</li><li>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li><li>Confirme a instalação.</li></ol>';  } else {
-    mainSteps = '<ol><li>Abra a Doca AI no Chrome ou Edge.</li><li>Use o ícone <strong>Instalar</strong> na barra de endereço, ou clique no botão Instalar desta página quando disponível.</li><li>Confirme para adicionar ao computador.</li></ol>';
+    mainSteps = '<ol><li>Abra o endereço da DOCA.1 no <strong>Chrome</strong>.</li><li>Toque no menu de três pontinhos.</li><li>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li><li>Confirme a instalação.</li></ol>';  } else {
+    mainSteps = '<ol><li>Abra a DOCA.1 no Chrome ou Edge.</li><li>Use o ícone <strong>Instalar</strong> na barra de endereço, ou clique no botão Instalar desta página quando disponível.</li><li>Confirme para adicionar ao computador.</li></ol>';
   }
-  return '<div class="eyebrow">DOCA AI • INSTALAÇÃO</div><h2>Tenha a Doca AI na sua tela inicial</h2><p class="muted">Depois de publicada em HTTPS, a Doca AI pode ser aberta como um aplicativo, sem a barra normal do navegador.</p>'+mainSteps+'<div class="notice">A instalação precisa de um endereço HTTPS. Abrir o arquivo .html diretamente não registra o aplicativo nem ativa o cache offline.</div><div class="modal-actions"><button class="btn gold" data-close>Entendi</button></div>';
+  return '<div class="eyebrow">DOCA AI • INSTALAÇÃO</div><h2>Tenha a DOCA.1 na sua tela inicial</h2><p class="muted">Depois de publicada em HTTPS, a DOCA.1 pode ser aberta como um aplicativo, sem a barra normal do navegador.</p>'+mainSteps+'<div class="notice">A instalação precisa de um endereço HTTPS. Abrir o arquivo .html diretamente não registra o aplicativo nem ativa o cache offline.</div><div class="modal-actions"><button class="btn gold" data-close>Entendi</button></div>';
 }
 async function installMonacoApp(){
   if(isMonacoStandalone()){
-    if(typeof toast === 'function') toast('A Doca AI já está instalada neste dispositivo.');
+    if(typeof toast === 'function') toast('A DOCA.1 já está instalada neste dispositivo.');
     return;
   }
   if(monacoInstallPrompt){
@@ -1124,18 +1081,18 @@ window.addEventListener('beforeinstallprompt', event => {
 window.addEventListener('appinstalled', () => {
   monacoInstallPrompt = null;
   updatePwaStatus();
-  if(typeof toast === 'function') toast('Doca AI instalada com sucesso!');
+  if(typeof toast === 'function') toast('DOCA.1 instalada com sucesso!');
 });
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js', {scope:'./'})
       .then(reg => {
         updatePwaStatus();
-        if(reg.waiting && navigator.serviceWorker.controller && typeof toast === 'function') toast('Há uma atualização da Doca AI disponível. Reabra o aplicativo para atualizar.');
+        if(reg.waiting && navigator.serviceWorker.controller && typeof toast === 'function') toast('Há uma atualização da DOCA.1 disponível. Reabra o aplicativo para atualizar.');
         reg.addEventListener('updatefound', () => {
           const worker = reg.installing;
           if(worker) worker.addEventListener('statechange', () => {
-            if(worker.state === 'installed' && navigator.serviceWorker.controller && typeof toast === 'function') toast('Atualização da Doca AI pronta.');
+            if(worker.state === 'installed' && navigator.serviceWorker.controller && typeof toast === 'function') toast('Atualização da DOCA.1 pronta.');
           });
         });
       })
