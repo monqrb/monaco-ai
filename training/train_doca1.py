@@ -52,9 +52,8 @@ def vectorize(text):
     x=np.zeros(DIM,dtype=np.float32)
     for word in words:
         x[fnv1a("w:"+word)%DIM]+=1
-        x[fnv1a("p:"+word[:4])%DIM]+=.25
     for left,right in zip(words,words[1:]):
-        x[fnv1a("b:"+left+"_"+right)%DIM]+=.8
+        x[fnv1a("b:"+left+"_"+right)%DIM]+=.7
     padded="^"+" ".join(words)+"$"
     for i in range(max(0,len(padded)-2)):
         h=fnv1a("c:"+padded[i:i+3])
