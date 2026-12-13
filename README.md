@@ -25,7 +25,7 @@ GitHub Pages publica somente arquivos estáticos. Ele não executa a pasta `func
 
 ## Como publicar o servidor gratuitamente
 
-A API foi preparada para **Cloudflare Pages Functions**. No plano gratuito do Cloudflare Workers, as Pages Functions têm limite de 100.000 requisições por dia, 10 ms de CPU por requisição e 128 MB de memória. Esses limites podem atender a um classificador muito pequeno, mas não a um LLM grande.
+Siga o guia ilustrado passo a passo em [`PUBLICAR-DOCA1.md`](PUBLICAR-DOCA1.md). A API foi preparada para **Cloudflare Pages Functions**. No plano gratuito do Cloudflare Workers, as Pages Functions têm limite de 100.000 requisições por dia, 10 ms de CPU por requisição e 128 MB de memória. Esses limites podem atender a um classificador muito pequeno, mas não a um LLM grande.
 
 1. Crie uma conta gratuita no Cloudflare.
 2. Acesse **Workers & Pages** e escolha **Create application → Pages → Connect to Git**.
