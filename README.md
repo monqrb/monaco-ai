@@ -4,14 +4,14 @@ Aplicativo em português, instalável como PWA, com conversa, pesquisa na web, m
 
 ## Modelo neural integrado
 
-- O chat usa **Qwen 3** por meio do WebLLM e executa a inferência no navegador com WebGPU.
+- O chat usa **Qwen 3.5** por meio do WebLLM e executa a inferência no navegador com WebGPU.
 - O carregamento começa automaticamente ao abrir o aplicativo. Não há token de API, cadastro em provedor ou cobrança por mensagem.
-- A Doca tenta carregar a versão Qwen3 4B; em dispositivos com pouca memória ou quando o modelo maior não consegue iniciar, tenta versões de 1.7B e 0.6B.
+- A Doca tenta carregar a versão Qwen3.5 4B; em aparelhos com pouca memória ou quando o modelo maior não consegue iniciar, tenta as versões 2B e 0.8B.
 - Na primeira utilização, o navegador baixa os arquivos do modelo e os mantém em cache quando possível. O download pode ser grande e exige conexão com a internet.
 - Depois de baixado e carregado, o texto enviado ao modelo é processado localmente no aparelho. A pesquisa automática na web continua consultando fontes públicas pela internet quando necessária.
-- O recurso depende de um navegador com WebGPU e memória gráfica suficiente. Se o hardware não for compatível, o aplicativo informa o problema e pode oferecer as respostas limitadas do núcleo local como alternativa.
-- Qwen 3 é um modelo pré-treinado aberto integrado à Doca AI; este projeto não treinou do zero uma rede neural de bilhões de parâmetros.
-- A ferramenta de programação usa o mesmo modelo neural local para gerar e editar código.
+- O recurso depende de navegador com WebGPU e memória gráfica suficiente. Se o hardware não for compatível, o aplicativo informa o problema e pode oferecer as respostas limitadas do núcleo local como alternativa.
+- Qwen 3.5 é um modelo pré-treinado aberto integrado à Doca AI; este projeto não treinou do zero uma rede neural de bilhões de parâmetros.
+- A ferramenta de programação usa o mesmo modelo neural local para criar e editar código.
 
 ## Outros recursos
 
@@ -37,4 +37,4 @@ Endereço esperado do GitHub Pages: https://monqrb.github.io/monaco-ai/.
 
 ## Validação e limites
 
-A sintaxe do JavaScript embutido e as referências do aplicativo foram verificadas antes do commit. A execução real de Qwen 3 depende de um navegador e GPU WebGPU compatíveis; não foi possível executar uma inferência real de ponta a ponta neste ambiente de validação. Não se deve interpretar a validação estática como prova de que a carga funcionará em todos os aparelhos.
+A sintaxe do JavaScript embutido e as referências do aplicativo foram verificadas antes do commit. A execução real de Qwen 3.5 depende de navegador e GPU WebGPU compatíveis; não foi possível executar uma inferência real de ponta a ponta neste ambiente de validação. Não se deve interpretar a validação estática como prova de que a carga funcionará em todos os aparelhos.
