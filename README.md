@@ -1,40 +1,47 @@
-# Doca AI — aplicativo PWA com modelo neural local
+# DOCA.1 — primeira versão da inteligência autoral
 
-Aplicativo em português, instalável como PWA, com conversa, pesquisa na web, memória local, criação vetorial, programação, arquivos, rotina e microjogos.
+A DOCA.1 é a primeira versão de uma inteligência original escrita para este projeto. Não usa GPT, Qwen, Claude, Hugging Face ou outro modelo de terceiros. O navegador não baixa modelos de gigabytes.
 
-## Modelo neural integrado
+## Como funciona
 
-- O chat usa **Qwen 3.5** por meio do WebLLM e executa a inferência no navegador com WebGPU.
-- O carregamento começa automaticamente ao abrir o aplicativo. Não há token de API, cadastro em provedor ou cobrança por mensagem.
-- A Doca tenta carregar a versão Qwen3.5 4B; em aparelhos com pouca memória ou quando o modelo maior não consegue iniciar, tenta as versões 2B e 0.8B.
-- Na primeira utilização, o navegador baixa os arquivos do modelo e os mantém em cache quando possível. O download pode ser grande e exige conexão com a internet.
-- Depois de baixado e carregado, o texto enviado ao modelo é processado localmente no aparelho. A pesquisa automática na web continua consultando fontes públicas pela internet quando necessária.
-- O recurso depende de navegador com WebGPU e memória gráfica suficiente. Se o hardware não for compatível, o aplicativo informa o problema e pode oferecer as respostas limitadas do núcleo local como alternativa.
-- Qwen 3.5 é um modelo pré-treinado aberto integrado à Doca AI; este projeto não treinou do zero uma rede neural de bilhões de parâmetros.
-- A ferramenta de programação usa o mesmo modelo neural local para criar e editar código.
+- Pequena rede neural feed-forward própria para classificar 11 tipos de pedido em português.
+- Regras e ferramentas de resposta escritas para este projeto: cálculos, modelos de texto, planejamento, resumo extrativo, educação e programação inicial.
+- Pequena base de conhecimento e pesquisa opcional na Wikipédia em português.
+- A inferência é executada no servidor; o navegador envia a mensagem e recebe a resposta.
 
-## Outros recursos
+**Limite essencial:** DOCA.1 v1.0 não é um LLM generativo e não possui a capacidade aberta de raciocínio do ChatGPT. A rede identifica intenções e seleciona ferramentas próprias. Suas respostas são delimitadas. Essa arquitetura e seus limites estão descritos em `DOCA1-MODELO.md`.
 
-- Pesquisa automática em fontes públicas, com resultados e links apresentados na conversa.
-- Memória de fatos, documentos e correções guardada no navegador.
-- Estúdio vetorial para cartazes, artes e ilustrações com exportação SVG e PNG.
-- Editor de projetos HTML, CSS e JavaScript, arquivos múltiplos, pré-visualização e exportação ZIP.
-- Análise de arquivos de texto e PDFs com texto selecionável; imagens e áudios ainda não são interpretados pelo modelo multimodal nesta versão.
-- Tarefas, notas, metas, rotina e microjogos.
+## Estrutura
 
-## Privacidade e custos
+- `index.html`: interface web/PWA.
+- `functions/api/chat.js`: classificador neural e motor de respostas.
+- `functions/api/health.js`: verificação de disponibilidade da API.
+- `training/train_doca1.py`: rotina de treinamento do classificador (requer NumPy).
+- `wrangler.toml`: configuração inicial para Cloudflare Pages.
 
-A Doca não pede chave de API. O modelo neural roda no próprio navegador depois do download. O aplicativo ainda precisa acessar a internet para obter o modelo na primeira utilização e para executar pesquisas públicas. Não envie informações confidenciais em pesquisas web. O primeiro download pode consumir muitos dados móveis; prefira Wi-Fi.
+## Por que o chat ainda não responde no link GitHub Pages?
 
-## Instalação
+GitHub Pages publica somente arquivos estáticos. Ele não executa a pasta `functions/`, portanto a interface pode abrir, mas o endpoint `/api/chat` não existe naquele host. A versão estática mostra um aviso de prévia, em vez de fingir que o servidor respondeu.
 
-1. Publique os arquivos em hospedagem HTTPS, por exemplo GitHub Pages.
-2. Abra o endereço publicado no navegador do celular ou computador.
-3. Escolha **Instalar aplicativo** ou **Adicionar à tela inicial**.
-4. Mantenha a conexão com a internet durante a primeira carga do modelo.
+## Como publicar o servidor gratuitamente
 
-Endereço esperado do GitHub Pages: https://monqrb.github.io/monaco-ai/.
+A API foi preparada para **Cloudflare Pages Functions**. O plano gratuito do Cloudflare Workers, que executa essas funções, tem limites de uso; eles são adequados para testar um classificador pequeno, não para hospedar um LLM grande.
 
-## Validação e limites
+1. Crie uma conta gratuita no Cloudflare.
+2. Acesse **Workers & Pages** e escolha **Create application → Pages → Connect to Git**.
+3. Conecte sua conta GitHub e selecione o repositório `monqrb/monaco-ai`.
+4. Escolha a branch `main` e nomeie o projeto `doca-ai` (se estiver disponível).
+5. Deixe o comando de build vazio e indique `./` como diretório de saída.
+6. Conclua a publicação. A Cloudflare Pages detecta as funções em `functions/api/`.
+7. Abra `https://SEU-PROJETO.pages.dev/api/health`. A resposta deve trazer `"model":"DOCA.1"`.
+8. Abra o endereço raiz `https://SEU-PROJETO.pages.dev/`. O chat deve mostrar **DOCA.1 conectado**.
 
-A sintaxe do JavaScript embutido e as referências do aplicativo foram verificadas antes do commit. A execução real de Qwen 3.5 depende de navegador e GPU WebGPU compatíveis; não foi possível executar uma inferência real de ponta a ponta neste ambiente de validação. Não se deve interpretar a validação estática como prova de que a carga funcionará em todos os aparelhos.
+O endereço `*.pages.dev` é oferecido pela Cloudflare, sem compra de domínio. A disponibilidade do nome escolhido precisa ser confirmada durante a criação do projeto.
+
+## Domínio próprio
+
+O domínio `doca.ai` está registrado por outra pessoa, portanto não pode ser configurado como domínio do projeto sem que você seja titular dele ou receba autorização para usá-lo. O endereço gratuito `.pages.dev` é a alternativa imediata.
+
+## Testes e limitações
+
+O JavaScript da interface e do servidor foi verificado quanto à sintaxe. Também foram testados exemplos de classificação no ambiente de execução. Ainda é necessário publicar no Cloudflare Pages para testar o endpoint público e fazer um teste completo do chat no site publicado. A precisão em frases sintéticas não prova que a rede reconheça corretamente todos os pedidos reais.
