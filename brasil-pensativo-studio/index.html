@@ -148,6 +148,7 @@ footer{padding:22px 0 0;color:#74849a;font-size:10px;text-align:center}
     <div><div class="eyebrow">CENTRO DE CRIAÇÃO</div><div class="top-title" id="pageTitle">Visão geral</div></div>
     <div class="top-actions">
       <div class="status"><span class="dot"></span><span id="saveStatus">Salvamento automático</span></div>
+      <div class="status"><span class="dot" id="networkDot"></span><span id="networkStatus">Verificando internet…</span></div>
       <button class="btn small ghost" id="resetBtn">↺ Novo projeto</button>
     </div>
   </header>
@@ -376,6 +377,14 @@ Depois do roteiro, entregue:
 Retorne em português brasileiro.`;
 function wordCount(text){return (text.match(/\b[\p{L}\p{N}'’-]+\b/gu)||[]).length;}
 function estimateMinutes(){return wordCount($("script").value)/145;}
+async function updateOnlineStatus(){
+ const label=$("networkStatus"),dot=$("networkDot");if(!label)return;
+ if(!navigator.onLine){label.textContent="Sem internet";if(dot)dot.style.background="var(--red)";return;}
+ label.textContent="Verificando internet…";
+ try{const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&meta=siteinfo&origin=*",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);label.textContent="Internet conectada";if(dot)dot.style.background="var(--green)";}
+ catch(e){label.textContent="Internet limitada";if(dot)dot.style.background="var(--yellow)";}
+}
+window.addEventListener("online",updateOnlineStatus);window.addEventListener("offline",updateOnlineStatus);
 function setSave(){try{localStorage.setItem("bp-project",JSON.stringify({
  topic:$("topic").value,duration:$("duration").value,tone:$("tone").value,title:$("videoTitle").value,
  script:$("script").value,style:$("visualStyle").value
@@ -772,7 +781,7 @@ $("videoTitle").addEventListener("input",()=>drawPreview(0));
 $("topic").addEventListener("input",()=>drawPreview(0));
 window.addEventListener("beforeunload",()=>{window.speechSynthesis?.cancel?.();if(state.micRecorder?.state==="recording")state.micRecorder.stop();state.micStream?.getTracks().forEach(t=>t.stop());});
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-loadSave();initCanvas();
+loadSave();initCanvas();updateOnlineStatus();
 })();
 </script>
 </body>
