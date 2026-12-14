@@ -1,0 +1,17 @@
+{
+  "name": "Brasil Pensativo Studio",
+  "short_name": "BP Studio",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1019",
+  "theme_color": "#0c111b",
+  "description": "Estúdio gratuito de roteiros, cenas, narração e edição de vídeo.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
