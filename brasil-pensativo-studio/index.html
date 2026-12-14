@@ -335,7 +335,7 @@ footer{padding:22px 0 0;color:#74849a;font-size:10px;text-align:center}
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
-const state = {scenes:[], voiceFile:null, musicFile:null, objectUrls:[], isExporting:false, previewTimer:null, micRecorder:null, micStream:null, micChunks:[]};
+const state = {scenes:[], voiceFile:null, voiceDuration:null, musicFile:null, objectUrls:[], isExporting:false, previewTimer:null, micRecorder:null, micStream:null, micChunks:[], micStartedAt:null};
 const titles = {inicio:"Visão geral",roteiro:"Editor de roteiro",cenas:"Cenas e imagens",audio:"Narração",exportar:"Exportar vídeo"};
 const sampleScript = `Você já teve a sensação de que sua mente nunca desliga? Mesmo quando tudo está em silêncio, os pensamentos continuam. Você lembra do que fez, imagina o que ainda pode acontecer e, sem perceber, deixa de viver o único momento que realmente existe: este.
 
@@ -549,7 +549,7 @@ function speakText(text){if(!("speechSynthesis" in window)){alert("Este navegado
  const chosen=(speechSynthesis.getVoices()||[]).find(v=>v.name===$("voiceSelect").value);if(chosen)u.voice=chosen;speechSynthesis.speak(u);}
 $("previewVoice").addEventListener("click",()=>speakText($("script").value));
 $("stopVoice").addEventListener("click",()=>window.speechSynthesis?.cancel?.());
-$("voiceFile").addEventListener("change",e=>{state.voiceFile=e.target.files[0]||null;$("voiceFileStatus").textContent=state.voiceFile?`${state.voiceFile.name} · ${(state.voiceFile.size/1024/1024).toFixed(1)} MB`:"Nenhum arquivo selecionado.";if(state.voiceFile){const u=URL.createObjectURL(state.voiceFile);state.objectUrls.push(u);$("voicePreviewAudio").src=u;$("voicePreviewAudio").style.display="block";}updateStats();});
+$("voiceFile").addEventListener("change",e=>{state.voiceFile=e.target.files[0]||null;state.voiceDuration=null;$("voiceFileStatus").textContent=state.voiceFile?`${state.voiceFile.name} · ${(state.voiceFile.size/1024/1024).toFixed(1)} MB`:"Nenhum arquivo selecionado.";if(state.voiceFile){const u=URL.createObjectURL(state.voiceFile);state.objectUrls.push(u);$("voicePreviewAudio").src=u;$("voicePreviewAudio").style.display="block";}updateStats();});
 function micMime(){
  const choices=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4","audio/webm"];
  return choices.find(x=>window.MediaRecorder?.isTypeSupported?.(x))||"";
@@ -559,15 +559,16 @@ $("startMic").addEventListener("click",async()=>{
  try{
   if(state.micRecorder?.state==="recording")return;
   state.micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-  state.micChunks=[];const type=micMime();
+  state.micStartedAt=performance.now();state.micChunks=[];const type=micMime();
   state.micRecorder=new MediaRecorder(state.micStream,type?{mimeType:type}:undefined);
   state.micRecorder.ondataavailable=e=>{if(e.data?.size)state.micChunks.push(e.data);};
   state.micRecorder.onstop=()=>{
    const actualType=state.micRecorder?.mimeType||type||"audio/webm";
    const ext=actualType.includes("mp4")?"m4a":actualType.includes("ogg")?"ogg":"webm";
    const blob=new Blob(state.micChunks,{type:actualType});
+   state.voiceDuration=Math.max(0.8,(performance.now()-(state.micStartedAt||performance.now()))/1000);
    state.voiceFile=new File([blob],"narracao-brasil-pensativo."+ext,{type:actualType});
-   $("voiceFileStatus").textContent="Narração gravada · "+(blob.size/1024/1024).toFixed(2)+" MB";
+   $("voiceFileStatus").textContent="Narração gravada · "+state.voiceDuration.toFixed(1)+"s · "+(blob.size/1024/1024).toFixed(2)+" MB";
    const previewUrl=URL.createObjectURL(blob);state.objectUrls.push(previewUrl);$("voicePreviewAudio").src=previewUrl;$("voicePreviewAudio").style.display="block";
    $("micStatus").textContent="Gravação salva e pronta para entrar no vídeo.";
    state.micStream?.getTracks().forEach(t=>t.stop());state.micStream=null;
@@ -589,7 +590,7 @@ function createSrt(totalOverride){
 }
 function srtTime(sec){let ms=Math.round(sec*1000),h=Math.floor(ms/3600000);ms%=3600000;let m=Math.floor(ms/60000);ms%=60000;let s=Math.floor(ms/1000);ms%=1000;return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")},${String(ms).padStart(3,"0")}`;}
 $("downloadSrt").addEventListener("click",async()=>{
- const total=state.voiceFile?await getAudioDuration(state.voiceFile):undefined;
+ const total=state.voiceFile?(state.voiceDuration||await getAudioDuration(state.voiceFile)):undefined;
  downloadBlob(createSrt(total),"brasil-pensativo-legendas.srt","text/plain;charset=utf-8");
 });
 function downloadBlob(content,name,type){const blob=content instanceof Blob?content:new Blob([content],{type});const a=document.createElement("a");const url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
@@ -691,7 +692,7 @@ async function exportVideo(){
   recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
   const totalWords=wordCount($("script").value);
   let totalDuration=audio?.capture||(!state.voiceFile)?Math.max(25,totalWords/2.35):Math.max(10,totalWords/2.35);
-  if(state.voiceFile)totalDuration=await getAudioDuration(state.voiceFile);
+  if(state.voiceFile)totalDuration=state.voiceDuration||await getAudioDuration(state.voiceFile);
   const sceneWeights=state.scenes.map(s=>Math.max(10,wordCount(s.caption)||25));const sum=sceneWeights.reduce((a,b)=>a+b,0);
   const durations=sceneWeights.map(w=>totalDuration*w/sum);
   const images=await Promise.all(state.scenes.map(s=>s.imageUrl?loadImg(s.imageUrl):Promise.resolve(null)));
