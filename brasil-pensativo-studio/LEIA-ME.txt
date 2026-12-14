@@ -1,0 +1,19 @@
+BRASIL PENSATIVO STUDIO — WEB
+
+Aplicativo estático e responsivo para computador e celular.
+
+RECURSOS:
+- Editor e importação de roteiro do ChatGPT por copiar/colar.
+- Prompt pronto para abrir o ChatGPT sem API paga.
+- Storyboard e busca de imagens com metadados de licença no Wikimedia Commons.
+- Upload de imagens e áudio próprios.
+- Pré-escuta de fala usando voz nativa do navegador.
+- Legendas SRT, prévia, thumbnail e exportação de vídeo via MediaRecorder.
+- Projeto salvo localmente e exportação/importação JSON.
+
+LIMITES:
+- Não existe integração automática gratuita/oficial com a conversa privada do ChatGPT; a importação é manual por clipboard.
+- A pré-escuta TTS não é incluída no vídeo automaticamente. Para áudio garantido, envie narração MP3/WAV ou autorize captura de áudio da aba no Chrome desktop.
+- O navegador escolhe MP4 somente se houver suporte nativo; caso contrário exporta WebM, formato aceito pelo YouTube.
+- Busca de imagens requer internet; verifique licenças individuais antes de monetizar.
+- O projeto não foi publicado em domínio separado nem testado em todos os aparelhos.
