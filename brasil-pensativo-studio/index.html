@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c111b">
+<meta name="description" content="Brasil Pensativo Studio — roteiros, cenas, narração e edição de vídeos.">
+<title>Brasil Pensativo Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --bg:#0b1019;--panel:#111a27;--panel2:#172233;--panel3:#1d2b3f;
+  --line:#29384d;--text:#f2f5f9;--muted:#a2afbf;--soft:#c8d1dc;
+  --accent:#c7d4e5;--accent2:#7fa1c8;--green:#80d7af;--yellow:#f1c97b;
+  --red:#f18d8d;--shadow:0 18px 60px rgba(0,0,0,.25);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 85% -10%,#1b2b40 0,transparent 31%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:#b7cce5}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--line);background:rgba(9,14,22,.82);backdrop-filter:blur(16px);display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 24px}
+.brand-mark{width:40px;height:40px;border:1px solid #647891;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#283b54,#121d2b);font-size:17px;font-weight:800;color:#fff}
+.brand-name{font-size:13px;letter-spacing:.13em;font-weight:800;line-height:1.2}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-top:4px}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#718198;padding:14px 11px 8px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:11px;transition:.18s}
+.nav button:hover{background:#152131;color:white}
+.nav button.active{background:linear-gradient(90deg,#26384d,#1b2a3d);color:white;box-shadow:inset 2px 0 #a9bfd9}
+.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 8px 0;color:#7f8da0;font-size:11px}
+.local-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;background:#14251f;border:1px solid #254638;border-radius:99px;color:var(--green);font-size:11px;margin-bottom:10px}
+main{min-width:0;padding:26px clamp(16px,3vw,42px) 46px;max-width:1500px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:27px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#8fa1b8}
+.top-title{font-size:23px;font-weight:750;letter-spacing:-.03em;margin:3px 0 0}
+.top-actions{display:flex;gap:8px;align-items:center}
+.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #80d7af66}
+.page{display:none;animation:fade .2s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{padding:25px 26px;border:1px solid #32435a;border-radius:22px;background:linear-gradient(115deg,rgba(37,55,77,.92),rgba(16,25,38,.95) 65%),#172233;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-bottom:20px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #8195af20;border-radius:50%;right:8%;top:-150px;box-shadow:0 0 0 30px #8195af0b,0 0 0 60px #8195af08}
+.hero h1{font-size:clamp(22px,3vw,34px);line-height:1.12;margin:7px 0 10px;letter-spacing:-.04em;max-width:720px}
+.hero p{color:#b6c2d1;max-width:710px;margin:0}
+.hero-tag{display:inline-flex;border:1px solid #7489a466;border-radius:99px;padding:5px 9px;font-size:10px;letter-spacing:.12em;color:#d4dfed;text-transform:uppercase}
+.hero-side{position:relative;z-index:1;text-align:right;min-width:116px}
+.hero-side strong{font-size:30px;display:block;letter-spacing:-.05em}
+.hero-side span{font-size:11px;color:#a9b7c8}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(180deg,#141f2e,#111a27);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.12);min-width:0}
+.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-12{grid-column:span 12}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0;font-weight:700}
+.card p.help{margin:4px 0 0;color:var(--muted);font-size:12px}
+.kpi{font-size:22px;font-weight:750;letter-spacing:-.04em}
+.kpi-label{font-size:11px;color:var(--muted);margin-top:2px}
+.field{display:grid;gap:6px;margin-bottom:13px}
+label{font-size:12px;color:#c4cfdb;font-weight:650}
+input[type=text],input[type=number],select,textarea{width:100%;background:#0c1420;border:1px solid #2d3d53;border-radius:10px;padding:11px 12px;color:var(--text);outline:none;transition:.15s}
+input:focus,textarea:focus,select:focus{border-color:#809fbe;box-shadow:0 0 0 3px #87a9d21a}
+textarea{min-height:170px;resize:vertical;line-height:1.6}
+textarea.big{min-height:360px}
+input[type=file]{max-width:100%;color:var(--muted);font-size:12px}
+input[type=range]{width:100%;accent-color:#a9bfd9}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.btn{border:1px solid #3a4b62;background:#1b2a3d;color:#eaf0f7;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.16s;min-height:40px}
+.btn:hover{transform:translateY(-1px);background:#263950;border-color:#607792}
+.btn.primary{background:#e5edf6;color:#111b29;border-color:#e5edf6}
+.btn.primary:hover{background:white}
+.btn.ghost{background:transparent}
+.btn.small{padding:7px 10px;min-height:32px;font-size:11px}
+.btn.danger{border-color:#633b45;color:#ffc1c1;background:#2a1b24}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.text-button{border:0;background:none;color:#b5cde7;padding:4px;font-size:12px}
+.muted{color:var(--muted)}
+.tiny{font-size:11px;color:var(--muted)}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#0d1622;border:1px solid #26374b;border-radius:13px;padding:13px}
+.progress{height:7px;border-radius:99px;background:#27364a;overflow:hidden}
+.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,#7895b7,#d5e1ef);transition:width .2s}
+.prompt-box{white-space:pre-wrap;max-height:200px;overflow:auto;background:#0b1420;border:1px solid #2d3d53;border-radius:10px;padding:12px;color:#c5d0dc;font-size:11px}
+.scene-list{display:grid;gap:11px}
+.scene{display:grid;grid-template-columns:160px minmax(0,1fr);gap:13px;align-items:stretch;padding:10px;border:1px solid #2b3c51;background:#101a27;border-radius:13px}
+.scene-thumb{position:relative;min-height:94px;border-radius:9px;overflow:hidden;background:linear-gradient(135deg,#1d2b3f,#3b4d61);display:grid;place-items:center;color:#aabbd0;font-size:11px}
+.scene-thumb img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.scene-info{min-width:0;display:grid;align-content:start;gap:7px}
+.scene-info input{font-size:12px}
+.scene-actions{display:flex;gap:6px;flex-wrap:wrap}
+.preview-wrap{background:#070b12;border:1px solid #34455c;border-radius:14px;padding:8px}
+canvas#preview{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111b29;border-radius:8px}
+.export-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.option{border:1px solid #2c3c51;border-radius:12px;padding:12px;background:#0e1723}
+.option strong{font-size:12px}.option p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.notice{border:1px solid #64512c;background:#2a2316;color:#f2d9a5;padding:11px 13px;border-radius:11px;font-size:11px;line-height:1.5}
+.success{border:1px solid #285944;background:#12251f;color:#a5e7c7;padding:11px 13px;border-radius:11px;font-size:11px}
+.badge{display:inline-flex;align-items:center;border:1px solid #34465e;background:#19273a;color:#c8d5e4;border-radius:99px;padding:4px 8px;font-size:10px}
+.empty{padding:27px 14px;text-align:center;border:1px dashed #3a4b62;border-radius:12px;color:var(--muted);font-size:12px}
+.mobile-nav{display:none}
+footer{padding:22px 0 0;color:#74849a;font-size:10px;text-align:center}
+@media(max-width:950px){
+ .shell{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;top:0;padding:9px 12px;border-right:0;border-bottom:1px solid var(--line);display:block}
+ .brand{padding:3px 6px 8px}.brand-mark{width:32px;height:32px;border-radius:10px}.brand-name{font-size:11px}
+ .sidebar .nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto;gap:5px;padding-bottom:2px}
+ .nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav .ico{font-size:13px;width:auto}
+ main{padding:17px 14px 90px}.topbar{margin-bottom:18px}.top-title{font-size:20px}
+}
+@media(max-width:650px){
+ .hero{grid-template-columns:1fr;padding:19px}.hero-side{display:none}.grid{gap:11px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
+ .card{padding:14px}.scene{grid-template-columns:104px minmax(0,1fr);gap:9px;padding:8px}.scene-thumb{min-height:90px}
+ .scene-info input{font-size:11px}.export-options{grid-template-columns:1fr}
+ .top-actions .status{display:none}.btn{padding:9px 11px}.stat-row{gap:7px}.stat{padding:10px}.kpi{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">BP</div>
+    <div><div class="brand-name">BRASIL PENSATIVO</div><div class="brand-sub">STUDIO · IDEIAS QUE FAZEM PENSAR</div></div>
+  </div>
+  <div class="nav-label">Produção</div>
+  <nav class="nav" aria-label="Navegação principal">
+    <button class="active" data-page="inicio"><span class="ico">◈</span>Visão geral</button>
+    <button data-page="roteiro"><span class="ico">▤</span>Roteiro</button>
+    <button data-page="cenas"><span class="ico">▧</span>Cenas e imagens</button>
+    <button data-page="audio"><span class="ico">♫</span>Narração</button>
+    <button data-page="exportar"><span class="ico">▶</span>Exportar vídeo</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="local-pill"><span class="dot"></span> Projeto salvo neste aparelho</div>
+    <div>Versão Web 1.0 · Sem assinatura</div>
+    <div style="margin-top:6px">O conteúdo fica no seu navegador.</div>
+  </div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow">CENTRO DE CRIAÇÃO</div><div class="top-title" id="pageTitle">Visão geral</div></div>
+    <div class="top-actions">
+      <div class="status"><span class="dot"></span><span id="saveStatus">Salvamento automático</span></div>
+      <button class="btn small ghost" id="resetBtn">↺ Novo projeto</button>
+    </div>
+  </header>
+
+  <section class="page active" id="page-inicio">
+    <div class="hero">
+      <div>
+        <span class="hero-tag">Seu estúdio criativo</span>
+        <h1>Transforme uma ideia em um vídeo que faz pensar.</h1>
+        <p>Organize o roteiro, escolha as cenas, prepare a narração e monte uma apresentação em vídeo — direto no navegador, no computador ou no celular.</p>
+      </div>
+      <div class="hero-side"><strong>01</strong><span>projeto ativo</span></div>
+    </div>
+    <div class="grid">
+      <div class="card span-8">
+        <div class="card-head"><div><h2>Começar um episódio</h2><p class="help">Defina o assunto e a direção do vídeo.</p></div><span class="badge">BRASIL PENSATIVO</span></div>
+        <div class="field"><label for="topic">Tema do vídeo</label><input type="text" id="topic" maxlength="180" value="Por que pensamos tanto e aproveitamos tão pouco a vida?"></div>
+        <div class="row">
+          <div class="field" style="flex:1;min-width:145px;margin:0"><label for="duration">Duração desejada</label><select id="duration"><option value="5">5 minutos</option><option value="6">6 minutos</option><option value="7" selected>7 minutos</option><option value="8">8 minutos</option><option value="9">9 minutos</option><option value="10">10 minutos</option></select></div>
+          <div class="field" style="flex:1;min-width:145px;margin:0"><label for="tone">Tom da narração</label><select id="tone"><option>Jovem e descontraído</option><option>Reflexivo e emocional</option><option>Provocativo e direto</option><option>Calmo e contemplativo</option></select></div>
+        </div>
+        <div class="divider"></div>
+        <div class="row">
+          <button class="btn primary" id="promptBtn">✦ Criar roteiro com ChatGPT</button>
+          <button class="btn" id="quickPromptBtn">Copiar prompt</button>
+          <button class="btn ghost" id="exportProjectBtn">Salvar projeto</button>
+          <label class="btn ghost" for="importProjectFile">Abrir projeto</label><input id="importProjectFile" type="file" accept="application/json,.json" hidden>
+        </div>
+        <p class="tiny" style="margin:10px 0 0">O botão abre o ChatGPT com um pedido pronto. Depois, cole aqui a resposta para montar o episódio.</p>
+      </div>
+      <div class="card span-4">
+        <div class="card-head"><h2>Seu projeto</h2><span class="badge">Rascunho</span></div>
+        <div class="stat-row">
+          <div class="stat"><div class="kpi" id="wordCount">0</div><div class="kpi-label">Palavras</div></div>
+          <div class="stat"><div class="kpi" id="sceneCount">0</div><div class="kpi-label">Cenas</div></div>
+          <div class="stat"><div class="kpi" id="durationCount">7m</div><div class="kpi-label">Meta</div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="row between"><span class="tiny">Preparação do episódio</span><strong class="tiny" id="completion">0%</strong></div>
+        <div class="progress" style="margin-top:8px"><span id="completionBar"></span></div>
+        <p class="tiny" style="margin:12px 0 0">Seu material é salvo automaticamente neste navegador.</p>
+      </div>
+      <div class="card span-6">
+        <div class="card-head"><h2>Fluxo de produção</h2><span class="badge">5 etapas</span></div>
+        <div class="row" style="margin:10px 0"><span class="badge">01</span><div><strong style="font-size:12px">Roteiro</strong><div class="tiny">Escreva ou importe uma resposta do ChatGPT.</div></div></div>
+        <div class="row" style="margin:10px 0"><span class="badge">02</span><div><strong style="font-size:12px">Cenas</strong><div class="tiny">Encontre imagens ou envie as suas.</div></div></div>
+        <div class="row" style="margin:10px 0"><span class="badge">03</span><div><strong style="font-size:12px">Narração</strong><div class="tiny">Pré-escute a voz do navegador ou adicione áudio.</div></div></div>
+        <div class="row" style="margin:10px 0"><span class="badge">04</span><div><strong style="font-size:12px">Prévia</strong><div class="tiny">Confira o resultado no quadro de vídeo.</div></div></div>
+        <div class="row" style="margin:10px 0"><span class="badge">05</span><div><strong style="font-size:12px">Exportação</strong><div class="tiny">Grave e baixe o vídeo.</div></div></div>
+      </div>
+      <div class="card span-6">
+        <div class="card-head"><h2>Importar roteiro do ChatGPT</h2><span class="badge">Colar resposta</span></div>
+        <div class="field"><label for="importText">Cole o roteiro ou a resposta completa aqui</label><textarea id="importText" placeholder="Cole aqui o texto que o ChatGPT criou para o episódio..."></textarea></div>
+        <div class="row">
+          <button class="btn" id="pasteClipboard">Colar da área de transferência</button>
+          <button class="btn primary" id="importBtn">Importar roteiro</button>
+          <button class="btn" id="sampleBtn">Usar roteiro de exemplo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-roteiro">
+    <div class="grid">
+      <div class="card span-8">
+        <div class="card-head"><div><h2>Editor de roteiro</h2><p class="help">Texto principal da narração.</p></div><span class="badge">Editável</span></div>
+        <div class="field"><label for="videoTitle">Título do episódio</label><input type="text" id="videoTitle" placeholder="Digite o título do vídeo"></div>
+        <div class="field"><label for="script">Roteiro completo</label><textarea class="big" id="script" placeholder="Cole ou escreva o roteiro aqui..."></textarea></div>
+        <div class="row between"><span class="tiny" id="scriptStats">0 palavras · duração estimada: 0 min</span><div class="row"><button class="btn small" id="makePrompt">Gerar prompt</button><button class="btn small primary" id="makeScenes">Criar cenas do texto</button></div></div>
+      </div>
+      <div class="card span-4">
+        <div class="card-head"><h2>Estrutura recomendada</h2></div>
+        <div class="field"><label>1 · Gancho</label><p class="tiny">Uma pergunta ou afirmação que prenda a atenção nos primeiros segundos.</p></div>
+        <div class="field"><label>2 · Contexto</label><p class="tiny">Apresente o problema com exemplos do cotidiano.</p></div>
+        <div class="field"><label>3 · Reflexão</label><p class="tiny">Explore ideias filosóficas e psicológicas com responsabilidade.</p></div>
+        <div class="field"><label>4 · Virada</label><p class="tiny">Apresente uma perspectiva nova ou uma pergunta desconfortável.</p></div>
+        <div class="field"><label>5 · Encerramento</label><p class="tiny">Finalize com uma ideia memorável e convite à conversa.</p></div>
+        <div class="divider"></div>
+        <button class="btn" id="downloadScript">↓ Baixar roteiro .txt</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:15px">
+      <div class="card-head"><h2>Prompt do Brasil Pensativo</h2><button class="text-button" id="copyPrompt">Copiar</button></div>
+      <div class="prompt-box" id="promptPreview">Clique em “Gerar prompt” para preparar uma solicitação completa para o ChatGPT.</div>
+    </div>
+  </section>
+
+  <section class="page" id="page-cenas">
+    <div class="grid">
+      <div class="card span-8">
+        <div class="card-head"><div><h2>Storyboard do episódio</h2><p class="help">Adicione uma imagem para cada parte da narração.</p></div><span class="badge" id="sceneBadge">0 cenas</span></div>
+        <div class="row between" style="margin-bottom:14px">
+          <button class="btn primary" id="searchAllBtn">⌕ Buscar imagens para as cenas</button>
+          <label class="btn" for="uploadSceneImages">＋ Enviar imagens</label><input id="uploadSceneImages" type="file" accept="image/*" multiple hidden>
+        </div>
+        <div class="scene-list" id="sceneList"><div class="empty">Ainda não há cenas. Importe um roteiro e clique em “Criar cenas do texto”.</div></div>
+      </div>
+      <div class="card span-4">
+        <div class="card-head"><h2>Direção visual</h2></div>
+        <div class="field"><label for="visualStyle">Estilo das imagens</label><select id="visualStyle"><option>Cinematográfico minimalista</option><option>Preto e branco editorial</option><option>Filosófico clássico</option><option>Urbano contemporâneo</option><option>Natureza contemplativa</option></select></div>
+        <div class="field"><label for="imageSource">Fonte de imagens</label><select id="imageSource"><option value="commons">Wikimedia Commons (licença identificada)</option><option value="upload">Somente imagens enviadas</option></select></div>
+        <div class="notice">Imagens do Wikimedia Commons têm licenças diferentes. Confira o crédito e as condições de uso antes de publicar ou monetizar.</div>
+        <div class="divider"></div>
+        <div class="field"><label for="manualSearch">Pesquisar imagem por assunto</label><input type="text" id="manualSearch" placeholder="Ex.: lonely person city night"></div>
+        <button class="btn" id="manualSearchBtn">Pesquisar no Commons</button>
+        <div id="searchResults" style="display:grid;gap:9px;margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-audio">
+    <div class="grid">
+      <div class="card span-7">
+        <div class="card-head"><div><h2>Narração</h2><p class="help">Pré-escuta com a voz disponível no seu navegador.</p></div><span class="badge">Voz do dispositivo</span></div>
+        <div class="field"><label for="voiceSelect">Voz em português</label><select id="voiceSelect"><option value="">Voz padrão do dispositivo</option></select></div>
+        <div class="row">
+          <div class="field" style="flex:1"><label for="speechRate">Velocidade <span id="rateValue">1,0×</span></label><input id="speechRate" type="range" min=".75" max="1.2" step=".05" value="1"></div>
+          <div class="field" style="flex:1"><label for="speechPitch">Tom <span id="pitchValue">0,9</span></label><input id="speechPitch" type="range" min=".7" max="1.2" step=".05" value=".9"></div>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="previewVoice">▶ Ouvir narração</button>
+          <button class="btn" id="stopVoice">■ Parar</button>
+        </div>
+        <div class="divider"></div>
+        <div class="field"><label for="voiceFile">Adicionar narração gravada (MP3, WAV, M4A)</label><input type="file" id="voiceFile" accept="audio/*"></div>
+        <div id="voiceFileStatus" class="tiny">Nenhum arquivo de narração selecionado.</div>
+        <div class="field" style="margin-top:15px"><label for="musicFile">Música de fundo (opcional)</label><input type="file" id="musicFile" accept="audio/*"></div>
+        <div id="musicFileStatus" class="tiny">Nenhuma música selecionada.</div>
+        <div class="notice" style="margin-top:15px">A pré-escuta usa a voz nativa do navegador e não cria um arquivo de áudio. Para garantir a narração dentro do vídeo exportado, adicione um MP3/WAV. No Chrome de computador, também é possível tentar capturar o áudio da própria aba durante a exportação; a permissão depende do navegador.</div>
+      </div>
+      <div class="card span-5">
+        <div class="card-head"><h2>Legenda automática</h2><span class="badge">SRT</span></div>
+        <p class="help">As legendas são distribuídas pelas cenas usando o tamanho dos trechos e a duração prevista.</p>
+        <div class="stat-row" style="margin:15px 0">
+          <div class="stat"><div class="kpi" id="audioWords">0</div><div class="kpi-label">Palavras</div></div>
+          <div class="stat"><div class="kpi" id="audioMinutes">0m</div><div class="kpi-label">Estimativa</div></div>
+          <div class="stat"><div class="kpi">SRT</div><div class="kpi-label">Formato</div></div>
+        </div>
+        <button class="btn" id="downloadSrt">↓ Baixar legendas</button>
+        <div class="divider"></div>
+        <div class="tiny">A voz masculina jovem é a identidade desejada do canal, mas as vozes nativas variam conforme Windows, Android e navegador. Para manter a mesma voz em todos os vídeos, use sempre o mesmo arquivo de narração.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-exportar">
+    <div class="grid">
+      <div class="card span-7">
+        <div class="card-head"><div><h2>Prévia do vídeo</h2><p class="help">Formato horizontal 16:9 para YouTube.</p></div><span class="badge">1920 × 1080 alvo</span></div>
+        <div class="preview-wrap"><canvas id="preview" width="1280" height="720"></canvas></div>
+        <div class="row between" style="margin-top:12px">
+          <span class="tiny" id="previewInfo">Prévia com identidade visual Brasil Pensativo.</span>
+          <div class="row"><button class="btn small" id="downloadThumb">↓ Thumbnail PNG</button><button class="btn small" id="previewPlay">▶ Reproduzir prévia</button></div>
+        </div>
+      </div>
+      <div class="card span-5">
+        <div class="card-head"><h2>Exportar episódio</h2><span class="badge">Sem assinatura</span></div>
+        <div class="export-options">
+          <div class="option"><strong>Qualidade</strong><p>HD / Full HD conforme capacidade do aparelho.</p></div>
+          <div class="option"><strong>Formato</strong><p>MP4 quando suportado; WebM como alternativa.</p></div>
+          <div class="option"><strong>Áudio</strong><p>Narração enviada ou captura de áudio autorizada.</p></div>
+          <div class="option"><strong>Legendas</strong><p>Baixe o SRT separadamente.</p></div>
+        </div>
+        <div class="divider"></div>
+        <div class="field"><label for="quality">Qualidade do vídeo</label><select id="quality"><option value="1280">HD 720p — mais leve</option><option value="1920" selected>Full HD 1080p — recomendado</option></select></div>
+        <div class="field"><label for="fps">Taxa de quadros</label><select id="fps"><option value="24">24 FPS — cinematográfico</option><option value="30" selected>30 FPS — padrão YouTube</option></select></div>
+        <div class="row" style="margin:14px 0"><input type="checkbox" id="captureTabAudio" checked><label for="captureTabAudio">Tentar capturar a voz do navegador (Chrome desktop)</label></div>
+        <button class="btn primary" id="exportBtn" style="width:100%">▶ GERAR E BAIXAR VÍDEO</button>
+        <div class="progress" style="margin:14px 0 7px"><span id="exportProgress"></span></div>
+        <div class="tiny" id="exportStatus">Pronto para exportar. Adicione roteiro, cenas e narração para o melhor resultado.</div>
+        <div class="divider"></div>
+        <div class="notice">O navegador grava em tempo real. Um vídeo de 7 minutos leva aproximadamente 7 minutos para ser gravado e pode exigir memória livre. Em celulares, prefira 720p e vídeos mais curtos.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>BRASIL PENSATIVO · Ideias que fazem pensar. · O projeto é salvo localmente no navegador.</footer>
+</main>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const state = {scenes:[], voiceFile:null, musicFile:null, objectUrls:[], isExporting:false, previewTimer:null};
+const titles = {inicio:"Visão geral",roteiro:"Editor de roteiro",cenas:"Cenas e imagens",audio:"Narração",exportar:"Exportar vídeo"};
+const sampleScript = `Você já teve a sensação de que sua mente nunca desliga? Mesmo quando tudo está em silêncio, os pensamentos continuam. Você lembra do que fez, imagina o que ainda pode acontecer e, sem perceber, deixa de viver o único momento que realmente existe: este.
+
+A gente passa muito tempo tentando antecipar problemas. Repassa conversas, imagina respostas, cria cenários que talvez nunca aconteçam. E chama isso de preparação. Mas, muitas vezes, é apenas uma tentativa de controlar aquilo que não está sob nosso controle.
+
+Os estoicos faziam uma distinção importante: existem coisas que dependem de nós e coisas que não dependem. Nossas escolhas, atitudes e esforço estão em nossas mãos. A opinião dos outros, o passado e boa parte do futuro não estão.
+
+Isso não significa abandonar planos ou deixar de pensar. Significa perceber quando o pensamento deixou de ajudar e começou a ocupar o lugar da própria vida.
+
+Talvez você não precise encontrar uma resposta para tudo hoje. Talvez precise apenas voltar a prestar atenção no que está acontecendo agora: a conversa, o caminho, o café, a pessoa ao seu lado.
+
+Porque existe uma diferença entre pensar sobre a vida e realmente vivê-la. E, às vezes, a gente fica tão ocupado tentando entender cada detalhe que esquece de participar da própria história.
+
+Então fica uma pergunta: quantos momentos importantes você já deixou passar porque estava ocupado demais pensando no próximo?
+
+Sua mente é uma ferramenta poderosa. Mas ela não precisa ser o lugar onde você passa o tempo inteiro. Às vezes, a melhor reflexão é fechar o ciclo dos pensamentos e voltar para a vida.
+
+Se essa ideia fez sentido, compartilhe com alguém que também precisa respirar um pouco. Este é o Brasil Pensativo: ideias que fazem pensar.`;
+const promptBase = (topic, minutes, tone) => `Crie um roteiro ORIGINAL para o canal BRASIL PENSATIVO.
+
+TEMA: ${topic}
+DURAÇÃO: ${minutes} minutos (aprox. ${minutes*140} a ${minutes*155} palavras).
+TOM: ${tone}.
+IDENTIDADE: narração masculina, jovem, descontraída e inteligente; linguagem brasileira clara; estética minimalista, moderna e elegante.
+
+O roteiro deve ter:
+1. Um gancho forte nos primeiros 10 segundos.
+2. Uma pergunta central que provoque curiosidade.
+3. Exemplos cotidianos e identificação emocional.
+4. Filosofia e psicologia explicadas sem inventar citações ou estudos.
+5. Progressão narrativa, pausas e viradas de atenção.
+6. Encerramento marcante e convite natural para comentar/compartilhar.
+
+Não copie outros canais. Evite clichês, frases motivacionais genéricas e introduções longas.
+Depois do roteiro, entregue:
+- 12 a 16 cenas visuais em ordem, com descrição objetiva de imagem cinematográfica.
+- Título principal e 3 alternativas de título.
+- Descrição para YouTube, hashtags e 3 ideias de thumbnail.
+Retorne em português brasileiro.`;
+function wordCount(text){return (text.match(/\b[\p{L}\p{N}'’-]+\b/gu)||[]).length;}
+function estimateMinutes(){return wordCount($("script").value)/145;}
+function setSave(){try{localStorage.setItem("bp-project",JSON.stringify({
+ topic:$("topic").value,duration:$("duration").value,tone:$("tone").value,title:$("videoTitle").value,
+ script:$("script").value,style:$("visualStyle").value
+}));$("saveStatus").textContent="Salvo automaticamente";}catch(e){$("saveStatus").textContent="Sessão ativa";}}
+function loadSave(){try{const p=JSON.parse(localStorage.getItem("bp-project")||"{}");
+ for(const [key,id] of [["topic","topic"],["duration","duration"],["tone","tone"],["title","videoTitle"],["script","script"],["style","visualStyle"]]) if(p[key]) $(id).value=p[key];
+ if(Array.isArray(p.scenes))state.scenes=p.scenes.map((x,i)=>({...x,id:String(Date.now()+i),imageBlob:null}));
+ renderScenes();
+ }catch(e){} updateStats();}
+function updateStats(){
+ const words=wordCount($("script").value),mins=estimateMinutes();
+ $("wordCount").textContent=words;$("sceneCount").textContent=state.scenes.length;
+ $("durationCount").textContent=$("duration").value+"m";
+ $("scriptStats").textContent=`${words} palavras · duração estimada: ${mins.toFixed(1)} min`;
+ $("audioWords").textContent=words;$("audioMinutes").textContent=mins.toFixed(1)+"m";
+ $("sceneBadge").textContent=state.scenes.length+" cenas";
+ const checks=[!!$("topic").value.trim(),words>80,state.scenes.length>=3,!!state.voiceFile];
+ const score=Math.round(checks.filter(Boolean).length/4*100);
+ $("completion").textContent=score+"%";$("completionBar").style.width=score+"%";
+}
+function go(page){
+ document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+page));
+ document.querySelectorAll(".nav button").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+ $("pageTitle").textContent=titles[page]||"Brasil Pensativo";
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(page==="exportar") drawPreview(0);
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+["topic","duration","tone","videoTitle","script","visualStyle"].forEach(id=>$(id).addEventListener("input",()=>{setSave();updateStats();}));
+$("resetBtn").addEventListener("click",()=>{if(!confirm("Começar um novo projeto? O roteiro salvo será substituído."))return;
+ $("topic").value="";$("videoTitle").value="";$("script").value="";state.scenes=[];renderScenes();setSave();updateStats();});
+function makePrompt(){return promptBase($("topic").value||"Escolher tema",Number($("duration").value),$("tone").value);}
+async function copyText(text){try{await navigator.clipboard.writeText(text);return true;}catch(e){
+ const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok;}}
+async function sendToChatGPT(){
+ const p=makePrompt();await copyText(p);$("promptPreview").textContent=p;
+ window.open("https://chatgpt.com/","_blank","noopener");
+ alert("Prompt copiado! O ChatGPT foi aberto em outra aba. Cole o pedido, copie a resposta e volte para importar o roteiro.");
+}
+$("promptBtn").addEventListener("click",sendToChatGPT);
+$("quickPromptBtn").addEventListener("click",async()=>{await copyText(makePrompt());alert("Prompt copiado. Cole no ChatGPT para criar o roteiro.");});
+$("makePrompt").addEventListener("click",()=>{$("promptPreview").textContent=makePrompt();copyText(makePrompt());});
+$("copyPrompt").addEventListener("click",async()=>{await copyText($("promptPreview").textContent);alert("Prompt copiado.");});
+$("pasteClipboard").addEventListener("click",async()=>{
+ try{
+  if(!navigator.clipboard?.readText)throw new Error("Este navegador não liberou leitura da área de transferência. Use colar normalmente no campo.");
+  const text=await navigator.clipboard.readText();
+  if(!text)throw new Error("A área de transferência está vazia.");
+  $("importText").value=text;
+ }catch(err){alert(err.message||"Não consegui ler a área de transferência.");}
+});
+$("importBtn").addEventListener("click",()=>{
+ let text=$("importText").value.trim();if(!text){alert("Cole primeiro a resposta do ChatGPT.");return;}
+ // Import complete text as script; user can edit title and clean headings.
+ $("script").value=text;
+ if(!$("videoTitle").value)$("videoTitle").value=$("topic").value;
+ createScenes();setSave();updateStats();go("roteiro");
+});
+$("sampleBtn").addEventListener("click",()=>{$("script").value=sampleScript;$("videoTitle").value=$("topic").value||"Você está vivendo ou apenas pensando na vida?";$("importText").value=sampleScript;createScenes();setSave();updateStats();});
+$("makeScenes").addEventListener("click",createScenes);
+$("downloadScript").addEventListener("click",()=>downloadBlob($("script").value,"roteiro-brasil-pensativo.txt","text/plain;charset=utf-8"));
+function createScenes(){
+ const paragraphs=$("script").value.split(/\n{2,}|(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕ])/).map(x=>x.trim()).filter(x=>x.length>35);
+ if(!paragraphs.length){alert("Adicione um roteiro antes de criar as cenas.");return;}
+ const target=Math.min(16,Math.max(6,Number($("duration").value)+4));
+ const groups=[];const per=Math.ceil(paragraphs.length/target);
+ for(let i=0;i<paragraphs.length;i+=per)groups.push(paragraphs.slice(i,i+per).join(" "));
+ state.scenes=groups.map((text,i)=>({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+i),title:`Cena ${String(i+1).padStart(2,"0")}`,caption:text,imageUrl:null,imageBlob:null,credit:"",query:keywords(text)}));
+ renderScenes();updateStats();setSave();go("cenas");
+}
+function keywords(text){
+ const terms=[["solidão","lonely person"],["cidade","city street"],["noite","night city"],["tempo","clock time"],["mente","thoughtful person"],["pensamento","person thinking"],["felicidade","sunrise landscape"],["medo","silhouette dark"],["trabalho","office worker"],["rede social","smartphone social media"],["relacionamento","couple walking"],["filosofia","ancient greek statue"],["natureza","misty mountain"],["vida","person walking road"]];
+ const low=text.toLowerCase();for(const [pt,en] of terms)if(low.includes(pt))return en+" cinematic photography";
+ return "cinematic thoughtful person minimalist editorial photography";
+}
+function renderScenes(){
+ const host=$("sceneList");host.innerHTML="";
+ if(!state.scenes.length){host.innerHTML='<div class="empty">Ainda não há cenas. Importe um roteiro e clique em “Criar cenas do texto”.</div>';return;}
+ state.scenes.forEach((s,i)=>{
+  const el=document.createElement("div");el.className="scene";
+  const thumb=document.createElement("div");thumb.className="scene-thumb";thumb.textContent="Imagem da cena";
+  if(s.imageUrl){const img=document.createElement("img");img.crossOrigin="anonymous";img.src=s.imageUrl;img.alt=s.title;img.onerror=()=>{img.remove();thumb.textContent="Imagem indisponível";};thumb.appendChild(img);}
+  const info=document.createElement("div");info.className="scene-info";
+  const title=document.createElement("input");title.type="text";title.value=s.title;title.setAttribute("aria-label","Título da cena");
+  title.addEventListener("input",()=>{s.title=title.value;});
+  const cap=document.createElement("div");cap.className="tiny";cap.textContent=s.caption.slice(0,155)+(s.caption.length>155?"…":"");
+  const acts=document.createElement("div");acts.className="scene-actions";
+  const search=document.createElement("button");search.className="btn small";search.textContent="⌕ Buscar imagem";search.addEventListener("click",()=>searchScene(s.id));
+  const up=document.createElement("button");up.className="btn small ghost";up.textContent="↑";up.disabled=i===0;up.addEventListener("click",()=>moveScene(i,-1));
+  const down=document.createElement("button");down.className="btn small ghost";down.textContent="↓";down.disabled=i===state.scenes.length-1;down.addEventListener("click",()=>moveScene(i,1));
+  const del=document.createElement("button");del.className="btn small danger";del.textContent="Remover";del.addEventListener("click",()=>{state.scenes.splice(i,1);renderScenes();updateStats();});
+  const file=document.createElement("label");file.className="btn small";file.textContent="↑ Enviar";
+  const input=document.createElement("input");input.type="file";input.accept="image/*";input.hidden=true;
+  input.addEventListener("change",()=>{const f=input.files[0];if(!f)return;const url=URL.createObjectURL(f);s.imageUrl=url;s.imageBlob=f;renderScenes();});
+  file.appendChild(input);acts.append(search,file,up,down,del);info.append(title,cap,acts);el.append(thumb,info);host.appendChild(el);
+ });
+}
+function moveScene(i,d){const j=i+d;if(j<0||j>=state.scenes.length)return;[state.scenes[i],state.scenes[j]]=[state.scenes[j],state.scenes[i]];renderScenes();}
+async function searchCommons(query){
+ const url="https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch="+encodeURIComponent("filetype:bitmap "+query)+"&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1200";
+ const r=await fetch(url);if(!r.ok)throw new Error("Falha na busca de imagens.");
+ const data=await r.json();const pages=Object.values(data.query?.pages||{});
+ return pages.map(p=>{const ii=p.imageinfo?.[0]||{};const m=ii.extmetadata||{};return {title:p.title,url:ii.thumburl||ii.url,source:ii.descriptionurl,
+ license:m.LicenseShortName?.value||"Conferir licença",artist:(m.Artist?.value||"Autor não identificado").replace(/<[^>]*>/g,"")};}).filter(x=>x.url);
+}
+async function searchScene(id){
+ const s=state.scenes.find(x=>x.id===id);if(!s)return;
+ try{$("searchResults").innerHTML='<div class="tiny">Buscando imagens…</div>';const results=await searchCommons(s.query);
+ if(!results.length)throw new Error("Nenhuma imagem encontrada.");
+ chooseResults(results,s);
+ }catch(e){$("searchResults").innerHTML='<div class="notice">Busca indisponível. Tente outra descrição ou envie uma imagem do aparelho.</div>';}
+}
+function chooseResults(results,scene){
+ const host=$("searchResults");host.innerHTML="";
+ results.slice(0,6).forEach(item=>{
+  const b=document.createElement("button");b.className="btn";b.style.width="100%";b.style.justifyContent="flex-start";b.style.textAlign="left";
+  const im=document.createElement("img");im.src=item.url;im.crossOrigin="anonymous";im.style.width="48px";im.style.height="38px";im.style.objectFit="cover";im.style.borderRadius="6px";
+  const tx=document.createElement("span");tx.innerHTML=`<b style="display:block;font-size:10px">${escapeHtml(item.title.replace("File:",""))}</b><small style="color:#a2afbf">${escapeHtml(item.license)} · ${escapeHtml(item.artist.slice(0,55))}</small>`;
+  b.append(im,tx);b.addEventListener("click",()=>{scene.imageUrl=item.url;scene.credit=`${item.title} — ${item.artist} — ${item.license} — ${item.source}`;renderScenes();host.innerHTML=`<div class="success">Imagem adicionada. Crédito: ${escapeHtml(scene.credit)}</div>`;});host.appendChild(b);
+ });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("searchAllBtn").addEventListener("click",async()=>{
+ if(!state.scenes.length){alert("Crie as cenas a partir do roteiro primeiro.");return;}
+ const btn=$("searchAllBtn");btn.disabled=true;btn.textContent="Buscando imagens…";
+ let ok=0;
+ try{
+  for(let i=0;i<state.scenes.length;i++){
+   const scene=state.scenes[i];
+   if(scene.imageUrl)continue;
+   try{
+    const results=await searchCommons(scene.query||$("topic").value);
+    const result=results[0];
+    if(result){scene.imageUrl=result.url;scene.credit=`${result.title} — ${result.artist} — ${result.license} — ${result.source}`;ok++;}
+   }catch(err){}
+   btn.textContent=`Buscando imagens… ${i+1}/${state.scenes.length}`;
+  }
+  renderScenes();$("searchResults").innerHTML=`<div class="success">${ok} imagens adicionadas automaticamente. Confira os créditos antes de publicar.</div>`;
+ }finally{btn.disabled=false;btn.textContent="⌕ Buscar imagens para as cenas";}
+});
+$("manualSearchBtn").addEventListener("click",async()=>{
+ try{const results=await searchCommons($("manualSearch").value.trim());chooseResults(results,state.scenes[0]||{id:"manual",title:"Imagem manual"});
+ }catch(e){$("searchResults").textContent="Não foi possível pesquisar agora.";}
+});
+$("uploadSceneImages").addEventListener("change",e=>{
+ const files=[...e.target.files];files.forEach((f,i)=>{
+  if(!state.scenes[i])state.scenes.push({id:String(Date.now()+i),title:`Cena ${state.scenes.length+1}`,caption:"",query:""});
+  const s=state.scenes[i];s.imageUrl=URL.createObjectURL(f);s.imageBlob=f;
+ });renderScenes();updateStats();
+});
+function updateVoiceList(){
+ const select=$("voiceSelect"),old=select.value;select.innerHTML='<option value="">Voz padrão do dispositivo</option>';
+ const voices=window.speechSynthesis?.getVoices?.()||[];
+ voices.filter(v=>/^pt[-_]BR/i.test(v.lang)).forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=`${v.name} (${v.lang})`;select.appendChild(o);});
+ if(old)select.value=old;
+}
+if("speechSynthesis" in window){updateVoiceList();speechSynthesis.onvoiceschanged=updateVoiceList;}
+$("speechRate").addEventListener("input",()=>{$("rateValue").textContent=Number($("speechRate").value).toFixed(1).replace(".",",")+"×";});
+$("speechPitch").addEventListener("input",()=>{$("pitchValue").textContent=Number($("speechPitch").value).toFixed(1).replace(".",",");});
+function speakText(text){if(!("speechSynthesis" in window)){alert("Este navegador não oferece síntese de voz.");return;}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";u.rate=Number($("speechRate").value);u.pitch=Number($("speechPitch").value);
+ const chosen=(speechSynthesis.getVoices()||[]).find(v=>v.name===$("voiceSelect").value);if(chosen)u.voice=chosen;speechSynthesis.speak(u);}
+$("previewVoice").addEventListener("click",()=>speakText($("script").value));
+$("stopVoice").addEventListener("click",()=>window.speechSynthesis?.cancel?.());
+$("voiceFile").addEventListener("change",e=>{state.voiceFile=e.target.files[0]||null;$("voiceFileStatus").textContent=state.voiceFile?`${state.voiceFile.name} · ${(state.voiceFile.size/1024/1024).toFixed(1)} MB`:"Nenhum arquivo selecionado.";updateStats();});
+$("musicFile").addEventListener("change",e=>{state.musicFile=e.target.files[0]||null;$("musicFileStatus").textContent=state.musicFile?`${state.musicFile.name} · ${(state.musicFile.size/1024/1024).toFixed(1)} MB`:"Nenhuma música selecionada.";});
+function splitSentences(text){return text.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).filter(Boolean);}
+function createSrt(totalOverride){
+ const sentences=splitSentences($("script").value);const total=totalOverride||Math.max(60,wordCount($("script").value)/145*60);
+ const sum=sentences.reduce((a,s)=>a+wordCount(s),0)||1;let cur=0,idx=1,out=[];
+ sentences.forEach(s=>{const dur=total*wordCount(s)/sum;out.push(String(idx++),`${srtTime(cur)} --> ${srtTime(cur+dur)}`,s,"");cur+=dur;});
+ return out.join("\r\n");
+}
+function srtTime(sec){let ms=Math.round(sec*1000),h=Math.floor(ms/3600000);ms%=3600000;let m=Math.floor(ms/60000);ms%=60000;let s=Math.floor(ms/1000);ms%=1000;return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")},${String(ms).padStart(3,"0")}`;}
+$("downloadSrt").addEventListener("click",async()=>{
+ const total=state.voiceFile?await getAudioDuration(state.voiceFile):undefined;
+ downloadBlob(createSrt(total),"brasil-pensativo-legendas.srt","text/plain;charset=utf-8");
+});
+function downloadBlob(content,name,type){const blob=content instanceof Blob?content:new Blob([content],{type});const a=document.createElement("a");const url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+function loadImg(url){return new Promise(resolve=>{const img=new Image();img.crossOrigin="anonymous";img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=url;});}
+function wrapText(ctx,text,maxWidth,maxLines=3){const words=String(text||"").split(/\s+/),lines=[];let line="";
+ for(const w of words){const test=line?line+" "+w:w;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w;if(lines.length>=maxLines)break;}else line=test;}
+ if(line&&lines.length<maxLines)lines.push(line);return lines;}
+async function drawFrame(ctx,scene,index,total,elapsed,progress){
+ const W=ctx.canvas.width,H=ctx.canvas.height;
+ ctx.fillStyle="#101a29";ctx.fillRect(0,0,W,H);
+ let img=null;if(scene?.imageUrl)img=await loadImg(scene.imageUrl);
+ if(img){try{
+  const scale=Math.max(W/img.width,H/img.height)*1.06;
+  const iw=img.width*scale,ih=img.height*scale;
+  const drift=Math.sin(progress*Math.PI)*.025;
+  const zoom=1+drift;
+  const sw=iw*zoom,sh=ih*zoom;
+  ctx.drawImage(img,(W-sw)/2,(H-sh)/2,sw,sh);
+ }catch(e){}}
+ else{
+  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,["#17283c","#1e2c3e","#273548","#172333"][index%4]);g.addColorStop(1,"#090f19");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(190,210,232,.12)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(W*.78,H*.25,Math.min(W,H)*.28,0,Math.PI*2);ctx.stroke();
+ }
+ const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,"rgba(4,8,14,.25)");grad.addColorStop(.42,"rgba(4,8,14,.06)");grad.addColorStop(1,"rgba(4,8,14,.88)");ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#d9e4f1";ctx.font=`700 ${Math.round(W*.014)}px Arial`;ctx.fillText("BRASIL PENSATIVO",W*.065,H*.1);
+ ctx.fillStyle="rgba(220,232,245,.75)";ctx.font=`${Math.round(W*.012)}px Arial`;ctx.fillText(String(index+1).padStart(2,"0")+" / "+String(total).padStart(2,"0"),W*.88,H*.1);
+ const title=$("videoTitle").value||$("topic").value||"Ideias que fazem pensar";
+ ctx.fillStyle="#fff";ctx.font=`700 ${Math.round(W*.048)}px Arial`;
+ const titleLines=wrapText(ctx,title,W*.82,2);titleLines.forEach((line,i)=>ctx.fillText(line,W*.065,H*.68+i*W*.06));
+ const caption=scene?.caption||"Uma reflexão sobre a vida, as escolhas e o comportamento humano.";
+ ctx.fillStyle="#e0e7ef";ctx.font=`${Math.round(W*.018)}px Arial`;
+ wrapText(ctx,caption,W*.82,2).forEach((line,i)=>ctx.fillText(line,W*.065,H*.84+i*W*.026));
+ ctx.fillStyle="#c5d3e3";ctx.font=`${Math.round(W*.013)}px Arial`;ctx.fillText("IDEIAS QUE FAZEM PENSAR",W*.065,H*.95);
+}
+async function drawPreview(i){
+ const canvas=$("preview"),ctx=canvas.getContext("2d"),s=state.scenes[i%Math.max(1,state.scenes.length)];
+ await drawFrame(ctx,s||null,i,state.scenes.length||1,0,0);
+}
+$("previewPlay").addEventListener("click",()=>{
+ if(!state.scenes.length){drawPreview(0);return;}
+ let i=0;clearInterval(state.previewTimer);state.previewTimer=setInterval(()=>{drawPreview(i++);if(i>=state.scenes.length){clearInterval(state.previewTimer);}},1700);
+});
+async function getAudioTracks(){
+ const tracks=[];let ctx=null,created=[],display=null;
+ // Request browser-tab audio before asynchronous work so the click permission remains valid.
+ if(!state.voiceFile && $("captureTabAudio").checked && navigator.mediaDevices?.getDisplayMedia){
+  try{display=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});}
+  catch(e){console.warn("Captura de áudio não autorizada",e);}
+ }
+ if(state.voiceFile||state.musicFile){
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const dest=ctx.createMediaStreamDestination();
+  const add=async(file,volume,loop)=>{
+   if(!file)return;
+   const url=URL.createObjectURL(file);state.objectUrls.push(url);
+   const audio=new Audio();audio.src=url;audio.loop=loop;
+   const source=ctx.createMediaElementSource(audio),gain=ctx.createGain();gain.gain.value=volume;
+   source.connect(gain).connect(dest);created.push({audio,source,gain});
+  };
+  await add(state.voiceFile,1,false);await add(state.musicFile,.14,true);
+  if(display){
+   const aud=display.getAudioTracks();
+   if(aud.length){const source=ctx.createMediaStreamSource(new MediaStream(aud));const gain=ctx.createGain();gain.gain.value=1;source.connect(gain).connect(dest);}
+   display.getVideoTracks().forEach(t=>t.stop());
+  }
+  await ctx.resume();tracks.push(...dest.stream.getAudioTracks());
+  return {tracks,start:async()=>{for(const x of created)await x.audio.play();},
+    stop:()=>{created.forEach(x=>{x.audio.pause();x.audio.currentTime=0;});display?.getTracks().forEach(t=>t.stop());ctx.close();},
+    capture:!!display};
+ }
+ if(display){
+  const a=display.getAudioTracks();display.getVideoTracks().forEach(t=>t.stop());
+  if(a.length){tracks.push(...a);return {tracks,start:async()=>{},stop:()=>display.getTracks().forEach(t=>t.stop()),capture:true};}
+  display.getTracks().forEach(t=>t.stop());
+ }
+ return {tracks,start:async()=>{},stop:()=>{},capture:false};
+}
+function getMime(){
+ const choices=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+ for(const type of choices){if(window.MediaRecorder?.isTypeSupported?.(type))return type;}
+ return "";
+}
+async function exportVideo(){
+ if(state.isExporting)return;
+ if(!$("script").value.trim()||state.scenes.length<1){alert("Adicione um roteiro e crie pelo menos uma cena.");return;}
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){alert("Este navegador não oferece gravação de vídeo. Tente Chrome ou Edge atualizado no computador.");return;}
+ const mime=getMime();if(!mime){alert("Este navegador não oferece um formato compatível para gravação.");return;}
+ state.isExporting=true;$("exportBtn").disabled=true;$("exportStatus").textContent="Preparando captura de áudio e vídeo...";
+ let audio=null,recorder=null,raf=null;
+ try{
+  audio=await getAudioTracks();
+  const width=Number($("quality").value),height=Math.round(width*9/16),fps=Number($("fps").value);
+  const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext("2d");
+  const videoStream=canvas.captureStream(fps);
+  const stream=new MediaStream([...videoStream.getVideoTracks(),...audio.tracks]);
+  const chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:width>=1920?6500000:3500000});
+  recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
+  const totalWords=wordCount($("script").value);
+  let totalDuration=audio?.capture||(!state.voiceFile)?Math.max(25,totalWords/2.35):Math.max(10,totalWords/2.35);
+  if(state.voiceFile)totalDuration=await getAudioDuration(state.voiceFile);
+  const sceneWeights=state.scenes.map(s=>Math.max(10,wordCount(s.caption)||25));const sum=sceneWeights.reduce((a,b)=>a+b,0);
+  const durations=sceneWeights.map(w=>totalDuration*w/sum);
+  const images=await Promise.all(state.scenes.map(s=>s.imageUrl?loadImg(s.imageUrl):Promise.resolve(null)));
+  const draw=async(t)=>{
+   let acc=0,idx=durations.findIndex(d=>t<(acc+=d));if(idx<0)idx=durations.length-1;
+   const start=durations.slice(0,idx).reduce((a,b)=>a+b,0),p=Math.min(1,(t-start)/durations[idx]);
+   await drawFrameWithLoaded(ctx,state.scenes[idx],images[idx],idx,state.scenes.length,p);
+  };
+  const startTime=performance.now();
+  const renderLoop=async()=>{
+   if(!state.isExporting)return;
+   const elapsed=(performance.now()-startTime)/1000;
+   await draw(elapsed);
+   $("exportProgress").style.width=Math.min(100,elapsed/totalDuration*100)+"%";
+   $("exportStatus").textContent=`Gravando ${Math.min(elapsed,totalDuration).toFixed(0)}s de ${totalDuration.toFixed(0)}s`;
+   if(elapsed<totalDuration){raf=requestAnimationFrame(renderLoop);}
+  };
+  await draw(0);recorder.start(1000);
+  if(state.voiceFile||state.musicFile)await audio.start();
+  if(!state.voiceFile && audio.capture)speakText($("script").value);
+  else if(!state.voiceFile && !audio.capture)$("exportStatus").textContent="A captura de voz não foi autorizada. O vídeo poderá sair sem narração; adicione um MP3/WAV para garantir o áudio.";
+  await renderLoop();
+  await new Promise(resolve=>{
+   const timer=setInterval(()=>{
+    if(recorder.state==="inactive"){clearInterval(timer);return;}
+    const now=(performance.now()-startTime)/1000;
+    if(now>=totalDuration){clearInterval(timer);recorder.stop();}
+   },250);
+   recorder.onstop=()=>{clearInterval(timer);resolve();};
+  });
+  state.isExporting=false;cancelAnimationFrame(raf);audio?.stop?.();window.speechSynthesis?.cancel?.();
+  const blob=new Blob(chunks,{type:mime});const ext=mime.includes("mp4")?"mp4":"webm";
+  downloadBlob(blob,`Brasil_Pensativo_${new Date().toISOString().slice(0,10)}.${ext}`,mime);
+  $("exportProgress").style.width="100%";
+  $("exportStatus").textContent=`Vídeo exportado (${ext.toUpperCase()}, ${(blob.size/1024/1024).toFixed(1)} MB).`;
+  if(ext==="webm")$("exportStatus").textContent+=" Este navegador não grava MP4 nativamente; o WebM pode ser enviado ao YouTube.";
+ }catch(e){
+  state.isExporting=false;cancelAnimationFrame(raf);audio?.stop?.();window.speechSynthesis?.cancel?.();
+  $("exportStatus").textContent="Falha na exportação: "+e.message;
+  alert("Não consegui finalizar o vídeo: "+e.message);
+ }finally{$("exportBtn").disabled=false;}
+}
+async function drawFrameWithLoaded(ctx,scene,img,index,total,progress){
+ const W=ctx.canvas.width,H=ctx.canvas.height;ctx.fillStyle="#101a29";ctx.fillRect(0,0,W,H);
+ if(img){try{const scale=Math.max(W/img.width,H/img.height)*1.04,iw=img.width*scale,ih=img.height*scale,z=1+Math.sin(progress*Math.PI)*.035;
+ ctx.drawImage(img,(W-iw*z)/2,(H-ih*z)/2,iw*z,ih*z);}catch(e){}}
+ else{const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,"#203249");grad.addColorStop(1,"#090f19");ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);}
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(0,0,0,.25)");g.addColorStop(.55,"rgba(0,0,0,.08)");g.addColorStop(1,"rgba(0,0,0,.86)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#dce7f4";ctx.font=`700 ${Math.round(W*.014)}px Arial`;ctx.fillText("BRASIL PENSATIVO",W*.065,H*.1);
+ ctx.fillStyle="#fff";ctx.font=`700 ${Math.round(W*.048)}px Arial`;
+ const tl=wrapText(ctx,$("videoTitle").value||$("topic").value||"Ideias que fazem pensar",W*.82,2);
+ tl.forEach((l,i)=>ctx.fillText(l,W*.065,H*.69+i*W*.06));
+ ctx.fillStyle="#e0e7ef";ctx.font=`${Math.round(W*.018)}px Arial`;
+ wrapText(ctx,scene?.caption||"Uma reflexão sobre a vida.",W*.82,2).forEach((l,i)=>ctx.fillText(l,W*.065,H*.85+i*W*.026));
+ ctx.fillStyle="#c5d3e3";ctx.font=`${Math.round(W*.013)}px Arial`;ctx.fillText("IDEIAS QUE FAZEM PENSAR",W*.065,H*.95);
+}
+function getAudioDuration(file){return new Promise(resolve=>{const a=new Audio();const u=URL.createObjectURL(file);a.src=u;a.onloadedmetadata=()=>{URL.revokeObjectURL(u);resolve(a.duration||60);};a.onerror=()=>{URL.revokeObjectURL(u);resolve(60);};});}
+$("exportBtn").addEventListener("click",exportVideo);
+$("previewPlay").addEventListener("click",()=>{go("exportar");drawPreview(0);});
+function getProjectData(){
+ return {app:"Brasil Pensativo Studio",version:1,topic:$("topic").value,duration:$("duration").value,
+ tone:$("tone").value,title:$("videoTitle").value,script:$("script").value,visualStyle:$("visualStyle").value,
+ scenes:state.scenes.map(s=>({title:s.title,caption:s.caption,query:s.query,credit:s.credit,imageUrl:s.imageUrl||null}))};
+}
+$("exportProjectBtn").addEventListener("click",()=>{
+ const data=getProjectData();downloadBlob(JSON.stringify(data,null,2),"projeto-brasil-pensativo.json","application/json");
+});
+$("importProjectFile").addEventListener("change",async e=>{
+ const f=e.target.files?.[0];if(!f)return;
+ try{
+  const data=JSON.parse(await f.text());
+  $("topic").value=data.topic||"";$("duration").value=data.duration||"7";$("tone").value=data.tone||"Jovem e descontraído";
+  $("videoTitle").value=data.title||"";$("script").value=data.script||"";$("visualStyle").value=data.visualStyle||"Cinematográfico minimalista";
+  state.scenes=Array.isArray(data.scenes)?data.scenes.map((x,i)=>({...x,id:String(Date.now()+i),imageBlob:null})): [];
+  renderScenes();updateStats();setSave();alert("Projeto importado. Imagens remotas podem precisar ser carregadas novamente.");
+ }catch(err){alert("Não consegui abrir esse projeto JSON.");}
+ e.target.value="";
+});
+$("downloadThumb").addEventListener("click",async()=>{
+ try{
+  await drawPreview(0);
+  $("preview").toBlob(blob=>{if(blob)downloadBlob(blob,"thumbnail-brasil-pensativo.png","image/png");else alert("Não consegui gerar a thumbnail.");});
+ }catch(err){alert("Uma imagem remota bloqueou a captura. Envie a imagem para o projeto e tente novamente.");}
+});
+function initCanvas(){drawPreview(0);}
+$("videoTitle").addEventListener("input",()=>drawPreview(0));
+$("topic").addEventListener("input",()=>drawPreview(0));
+window.addEventListener("beforeunload",()=>{window.speechSynthesis?.cancel?.();});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+loadSave();initCanvas();
+})();
+</script>
+</body>
+</html>
