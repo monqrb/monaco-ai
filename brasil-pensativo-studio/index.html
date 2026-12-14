@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 85% -10%,#1b2b40 0,transparent 31%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;overflow-x:hidden;background:radial-gradient(circle at 85% -10%,#1b2b40 0,transparent 31%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{color:#b7cce5}
@@ -106,14 +106,15 @@ canvas#preview{display:block;width:100%;height:auto;aspect-ratio:16/9;background
 .mobile-nav{display:none}
 footer{padding:22px 0 0;color:#74849a;font-size:10px;text-align:center}
 @media(max-width:950px){
- .shell{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;top:0;padding:9px 12px;border-right:0;border-bottom:1px solid var(--line);display:block}
- .brand{padding:3px 6px 8px}.brand-mark{width:32px;height:32px;border-radius:10px}.brand-name{font-size:11px}
- .sidebar .nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto;gap:5px;padding-bottom:2px}
+ .shell{grid-template-columns:minmax(0,1fr);width:100%;max-width:100vw;overflow-x:clip}
+ .sidebar{height:auto;position:sticky;top:0;padding:9px 12px;border-right:0;border-bottom:1px solid var(--line);display:block;width:100%;max-width:100vw;min-width:0;overflow:hidden}
+ .brand{padding:3px 6px 8px;min-width:0;width:100%;max-width:100%}.brand-mark{width:32px;height:32px;border-radius:10px}.brand-name{font-size:11px}
+ .sidebar .nav-label,.sidebar-bottom{display:none}.nav{display:flex;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;gap:5px;padding-bottom:2px}
  .nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav .ico{font-size:13px;width:auto}
- main{padding:17px 14px 90px}.topbar{margin-bottom:18px}.top-title{font-size:20px}
+ main{padding:17px 14px 90px;width:100%;max-width:100vw;min-width:0;overflow:hidden}.topbar{margin-bottom:18px}.top-title{font-size:20px}
 }
 @media(max-width:650px){
- .hero{grid-template-columns:1fr;padding:19px}.hero-side{display:none}.grid{gap:11px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
+ .hero{grid-template-columns:1fr;padding:19px}.hero-side{display:none}.grid{grid-template-columns:minmax(0,1fr);gap:11px}.span-8,.span-7,.span-6,.span-5,.span-4,.span-12{grid-column:1 / -1}
  .card{padding:14px}.scene{grid-template-columns:104px minmax(0,1fr);gap:9px;padding:8px}.scene-thumb{min-height:90px}
  .scene-info input{font-size:11px}.export-options{grid-template-columns:1fr}
  .top-actions .status{display:none}.btn{padding:9px 11px}.stat-row{gap:7px}.stat{padding:10px}.kpi{font-size:18px}
@@ -271,11 +272,13 @@ footer{padding:22px 0 0;color:#74849a;font-size:10px;text-align:center}
           <button class="btn" id="stopVoice">■ Parar</button>
         </div>
         <div class="divider"></div>
-        <div class="field"><label for="voiceFile">Adicionar narração gravada (MP3, WAV, M4A)</label><input type="file" id="voiceFile" accept="audio/*"></div>
+        <div class="field"><label for="voiceFile">Adicionar narração pronta (MP3, WAV, M4A, WebM)</label><input type="file" id="voiceFile" accept="audio/*"></div>
         <div id="voiceFileStatus" class="tiny">Nenhum arquivo de narração selecionado.</div>
+        <div class="divider"></div>
+        <div class="field"><label>Ou grave sua narração aqui</label><div class="row"><button class="btn primary" id="startMic">● Começar gravação</button><button class="btn danger" id="stopMic" disabled>■ Parar gravação</button></div><div class="tiny" id="micStatus" aria-live="polite">O navegador pedirá permissão para usar o microfone.</div><audio id="voicePreviewAudio" controls style="display:none;width:100%;margin-top:8px"></audio></div>
         <div class="field" style="margin-top:15px"><label for="musicFile">Música de fundo (opcional)</label><input type="file" id="musicFile" accept="audio/*"></div>
         <div id="musicFileStatus" class="tiny">Nenhuma música selecionada.</div>
-        <div class="notice" style="margin-top:15px">A pré-escuta usa a voz nativa do navegador e não cria um arquivo de áudio. Para garantir a narração dentro do vídeo exportado, adicione um MP3/WAV. No Chrome de computador, também é possível tentar capturar o áudio da própria aba durante a exportação; a permissão depende do navegador.</div>
+        <div class="notice" style="margin-top:15px">A pré-escuta não cria um arquivo. Para incluir voz no vídeo, grave pelo microfone ou envie um áudio pronto. A captura do áudio da aba é uma alternativa apenas em navegadores desktop compatíveis.</div>
       </div>
       <div class="card span-5">
         <div class="card-head"><h2>Legenda automática</h2><span class="badge">SRT</span></div>
@@ -331,7 +334,7 @@ footer{padding:22px 0 0;color:#74849a;font-size:10px;text-align:center}
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
-const state = {scenes:[], voiceFile:null, musicFile:null, objectUrls:[], isExporting:false, previewTimer:null};
+const state = {scenes:[], voiceFile:null, musicFile:null, objectUrls:[], isExporting:false, previewTimer:null, micRecorder:null, micStream:null, micChunks:[]};
 const titles = {inicio:"Visão geral",roteiro:"Editor de roteiro",cenas:"Cenas e imagens",audio:"Narração",exportar:"Exportar vídeo"};
 const sampleScript = `Você já teve a sensação de que sua mente nunca desliga? Mesmo quando tudo está em silêncio, os pensamentos continuam. Você lembra do que fez, imagina o que ainda pode acontecer e, sem perceber, deixa de viver o único momento que realmente existe: este.
 
@@ -537,7 +540,36 @@ function speakText(text){if(!("speechSynthesis" in window)){alert("Este navegado
  const chosen=(speechSynthesis.getVoices()||[]).find(v=>v.name===$("voiceSelect").value);if(chosen)u.voice=chosen;speechSynthesis.speak(u);}
 $("previewVoice").addEventListener("click",()=>speakText($("script").value));
 $("stopVoice").addEventListener("click",()=>window.speechSynthesis?.cancel?.());
-$("voiceFile").addEventListener("change",e=>{state.voiceFile=e.target.files[0]||null;$("voiceFileStatus").textContent=state.voiceFile?`${state.voiceFile.name} · ${(state.voiceFile.size/1024/1024).toFixed(1)} MB`:"Nenhum arquivo selecionado.";updateStats();});
+$("voiceFile").addEventListener("change",e=>{state.voiceFile=e.target.files[0]||null;$("voiceFileStatus").textContent=state.voiceFile?`${state.voiceFile.name} · ${(state.voiceFile.size/1024/1024).toFixed(1)} MB`:"Nenhum arquivo selecionado.";if(state.voiceFile){const u=URL.createObjectURL(state.voiceFile);state.objectUrls.push(u);$("voicePreviewAudio").src=u;$("voicePreviewAudio").style.display="block";}updateStats();});
+function micMime(){
+ const choices=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4","audio/webm"];
+ return choices.find(x=>window.MediaRecorder?.isTypeSupported?.(x))||"";
+}
+$("startMic").addEventListener("click",async()=>{
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert("A gravação pelo microfone exige navegador atualizado e página HTTPS. Abra o site publicado.");return;}
+ try{
+  if(state.micRecorder?.state==="recording")return;
+  state.micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  state.micChunks=[];const type=micMime();
+  state.micRecorder=new MediaRecorder(state.micStream,type?{mimeType:type}:undefined);
+  state.micRecorder.ondataavailable=e=>{if(e.data?.size)state.micChunks.push(e.data);};
+  state.micRecorder.onstop=()=>{
+   const actualType=state.micRecorder?.mimeType||type||"audio/webm";
+   const ext=actualType.includes("mp4")?"m4a":actualType.includes("ogg")?"ogg":"webm";
+   const blob=new Blob(state.micChunks,{type:actualType});
+   state.voiceFile=new File([blob],"narracao-brasil-pensativo."+ext,{type:actualType});
+   $("voiceFileStatus").textContent="Narração gravada · "+(blob.size/1024/1024).toFixed(2)+" MB";
+   const previewUrl=URL.createObjectURL(blob);state.objectUrls.push(previewUrl);$("voicePreviewAudio").src=previewUrl;$("voicePreviewAudio").style.display="block";
+   $("micStatus").textContent="Gravação salva e pronta para entrar no vídeo.";
+   state.micStream?.getTracks().forEach(t=>t.stop());state.micStream=null;
+   $("startMic").disabled=false;$("stopMic").disabled=true;updateStats();
+  };
+  state.micRecorder.start(250);$("micStatus").textContent="Gravando… fale perto do microfone. Clique em Parar quando terminar.";
+  $("startMic").disabled=true;$("stopMic").disabled=false;
+ }catch(err){$("micStatus").textContent="Não foi possível acessar o microfone: "+err.message;alert("Permita o uso do microfone no navegador e tente novamente.");}
+});
+$("stopMic").addEventListener("click",()=>{if(state.micRecorder?.state==="recording")state.micRecorder.stop();});
+
 $("musicFile").addEventListener("change",e=>{state.musicFile=e.target.files[0]||null;$("musicFileStatus").textContent=state.musicFile?`${state.musicFile.name} · ${(state.musicFile.size/1024/1024).toFixed(1)} MB`:"Nenhuma música selecionada.";});
 function splitSentences(text){return text.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).filter(Boolean);}
 function createSrt(totalOverride){
@@ -627,7 +659,7 @@ async function getAudioTracks(){
  return {tracks,start:async()=>{},stop:()=>{},capture:false};
 }
 function getMime(){
- const choices=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+ const choices=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"];
  for(const type of choices){if(window.MediaRecorder?.isTypeSupported?.(type))return type;}
  return "";
 }
@@ -640,6 +672,7 @@ async function exportVideo(){
  let audio=null,recorder=null,raf=null;
  try{
   audio=await getAudioTracks();
+  if(!state.voiceFile && !audio.capture){audio.stop?.();throw new Error("Não há uma narração disponível. Grave pelo microfone, envie um MP3/WAV ou autorize a captura de áudio da aba no computador.");}
   const width=Number($("quality").value),height=Math.round(width*9/16),fps=Number($("fps").value);
   const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
   const ctx=canvas.getContext("2d");
@@ -681,11 +714,11 @@ async function exportVideo(){
    recorder.onstop=()=>{clearInterval(timer);resolve();};
   });
   state.isExporting=false;cancelAnimationFrame(raf);audio?.stop?.();window.speechSynthesis?.cancel?.();
-  const blob=new Blob(chunks,{type:mime});const ext=mime.includes("mp4")?"mp4":"webm";
+  const blob=new Blob(chunks,{type:mime});const actualType=blob.type||mime;const ext=actualType.includes("mp4")?"mp4":"webm";
   downloadBlob(blob,`Brasil_Pensativo_${new Date().toISOString().slice(0,10)}.${ext}`,mime);
   $("exportProgress").style.width="100%";
   $("exportStatus").textContent=`Vídeo exportado (${ext.toUpperCase()}, ${(blob.size/1024/1024).toFixed(1)} MB).`;
-  if(ext==="webm")$("exportStatus").textContent+=" Este navegador não grava MP4 nativamente; o WebM pode ser enviado ao YouTube.";
+  if(ext==="webm")$("exportStatus").textContent+=" Este navegador não oferece MP4 H.264/AAC nesta gravação; o WebM VP9/Opus pode ser enviado ao YouTube.";
  }catch(e){
   state.isExporting=false;cancelAnimationFrame(raf);audio?.stop?.();window.speechSynthesis?.cancel?.();
   $("exportStatus").textContent="Falha na exportação: "+e.message;
@@ -737,7 +770,7 @@ $("downloadThumb").addEventListener("click",async()=>{
 function initCanvas(){drawPreview(0);}
 $("videoTitle").addEventListener("input",()=>drawPreview(0));
 $("topic").addEventListener("input",()=>drawPreview(0));
-window.addEventListener("beforeunload",()=>{window.speechSynthesis?.cancel?.();});
+window.addEventListener("beforeunload",()=>{window.speechSynthesis?.cancel?.();if(state.micRecorder?.state==="recording")state.micRecorder.stop();state.micStream?.getTracks().forEach(t=>t.stop());});
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 loadSave();initCanvas();
 })();
